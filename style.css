@@ -3231,3 +3231,236 @@ body {
 
 
 
+.pf-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 44px;
+}
+.pf-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 30px;
+  border: 1px solid rgba(214, 180, 106, 0.55);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--gold);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast), transform var(--t-fast) var(--ease);
+}
+.pf-more[hidden] { display: none; }
+.pf-more:hover {
+  background: var(--gold);
+  color: var(--navy);
+  transform: translateY(-2px);
+}
+.pf-more i { font-size: 11px; transition: transform var(--t-mid) var(--ease); }
+.pf-more.open i { transform: rotate(180deg); }
+
+
+.portfolio-band .cover-date { max-width: 60%; text-align: right; }
+
+
+
+/* ย่อรายละเอียดบนการ์ดข่าวอัตโนมัติ (3 บรรทัด) */
+.news-card .news-body p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* ปุ่มดูเพิ่มเติมของข่าวหลัก (ธีมสว่าง) */
+.news-more-wrap { display: flex; justify-content: center; margin-top: 36px; }
+.news-more {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 30px;
+  border: 1px solid var(--gold-dark);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--gold-ink);
+  font-size: 13.5px; font-weight: 600;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast), transform var(--t-fast) var(--ease);
+}
+.news-more[hidden] { display: none; }
+.news-more:hover { background: var(--navy); color: var(--gold); border-color: var(--navy); transform: translateY(-2px); }
+.news-more i { font-size: 11px; transition: transform var(--t-mid) var(--ease); }
+.news-more.open i { transform: rotate(180deg); }
+
+.news-card[hidden] { display: none !important; }
+
+
+
+
+/* ---------- หัวข้อ "รู้จักเรา" ขยับ ---------- */
+.about-title .line {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(28px);
+}
+.about-section .reveal.visible .about-title .line {
+  animation: aboutRise 0.9s var(--ease) forwards;
+}
+.about-section .reveal.visible .about-title .l2 { animation-delay: 0.25s; }
+
+/* ไล่สีทองวิ่งผ่านคำว่า "สภานักเรียน" */
+.about-title em {
+  background: linear-gradient(100deg, #8b6b33 0%, #d6b46a 40%, #f3dfa6 50%, #d6b46a 60%, #8b6b33 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: aboutShimmer 4s linear infinite;
+}
+
+/* จุดทองเต้นเบา ๆ */
+.about-title .gold-dot {
+  display: inline-block;
+  animation: aboutDot 2.2s ease-in-out infinite;
+}
+
+@keyframes aboutRise {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes aboutShimmer { to { background-position: -250% 0; } }
+@keyframes aboutDot {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-title .line { opacity: 1; transform: none; animation: none !important; }
+  .about-title em, .about-title .gold-dot { animation: none; }
+}
+
+
+
+
+
+
+
+/* ---------- Splash เปิดม่านหรู ---------- */
+/* ---------- Splash เปิดม่านหรู (พื้นหลังสีขาว) ---------- */
+.splash {
+  position: fixed; inset: 0; z-index: 9999;
+  display: grid; place-items: center;
+  pointer-events: all;
+}
+.splash-curtain {
+  position: absolute; top: 0; bottom: 0; width: 50.5%;
+  /* พื้นหลังสีขาวนวลไล่เฉดอ่อนๆ ให้ดูมีมิติไม่แบนจนเกินไป */
+  background: radial-gradient(circle at 50% 50%, #ffffff 40%, #f5f3ee 100%);
+  transition: transform 1.1s cubic-bezier(0.76, 0, 0.24, 1);
+}
+/* เพิ่มเงาบางๆ ตรงรอยต่อม่านเวลาเปิดออก */
+.splash-curtain.left { 
+  left: 0; 
+  border-right: 1px solid rgba(184, 146, 74, 0.25); 
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.04);
+}
+.splash-curtain.right { 
+  right: 0; 
+  border-left: 1px solid rgba(184, 146, 74, 0.25); 
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.04);
+}
+.splash.hide .splash-curtain.left { transform: translateX(-100%); }
+.splash.hide .splash-curtain.right { transform: translateX(100%); }
+.splash.hide { pointer-events: none; }
+
+.splash-inner {
+  position: relative; z-index: 2;
+  display: grid; place-items: center; gap: 20px;
+  transition: opacity 0.45s ease, transform 0.6s ease;
+}
+.splash.hide .splash-inner { opacity: 0; transform: scale(0.92); }
+
+.splash-logo-wrap {
+  position: relative; overflow: hidden; border-radius: 50%; padding: 10px;
+  animation: splashLogo 1.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+/* แสงกวาดบนโลโก้ ปรับเป็นสีทองประกายขาวเพื่อให้เห็นชัดบนพื้นขาว */
+.splash-logo-wrap::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.85) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: logoSweep 1.6s 0.6s ease-in-out forwards;
+}
+.splash img {
+  width: 140px; height: 140px; object-fit: contain; display: block;
+  /* ใช้เงาสีเข้มจางๆ แทนเงาทอง เพื่อให้โลโก้ลอยเด่นบนพื้นขาว */
+  filter: drop-shadow(0 12px 24px rgba(16, 36, 61, 0.14));
+}
+/* วงแหวนสีทองเข้มขึ้นเล็กน้อยเพื่อตัดกับพื้นขาว */
+.splash-ring {
+  position: absolute; width: 210px; height: 210px; border-radius: 50%;
+  border: 1.5px solid rgba(184, 146, 74, 0.55);
+  animation: splashRing 2.2s ease-out infinite;
+}
+.splash-ring:nth-child(2) { animation-delay: 0.8s; }
+/* สีตัวอักษรใช้สีทองเข้ม (หรือสีกรมท่าเข้ม #10243d) เพื่อให้อ่านง่ายคมชัด */
+.splash b {
+  font: 700 12px var(--font-latin, sans-serif);
+  letter-spacing: 6px; color: #9c7938;
+  animation: splashText 1.2s 0.3s both;
+}
+
+@keyframes splashLogo { from { opacity: 0; transform: scale(0.7); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes logoSweep { to { transform: translateX(120%); } }
+@keyframes splashRing { from { transform: scale(0.6); opacity: 0.85; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes splashText { from { opacity: 0; letter-spacing: 14px; } to { opacity: 1; letter-spacing: 6px; } }
+/* ---------- แถบความคืบหน้า (GPU Accelerated) ---------- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200;
+  transform: scaleX(0); transform-origin: left center;
+  background: linear-gradient(90deg, var(--gold-dark, #8b6b33), var(--gold-light, #f3dfa6), var(--gold, #d6b46a));
+  box-shadow: 0 0 12px rgba(214, 180, 106, 0.75);
+  pointer-events: none; will-change: transform;
+}
+
+/* ---------- เคอร์เซอร์เรืองแสง ---------- */
+.cursor-glow {
+  position: fixed; left: 0; top: 0; width: 380px; height: 380px; z-index: 5;
+  margin: -190px 0 0 -190px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(214, 180, 106, 0.14), transparent 65%);
+  mix-blend-mode: soft-light; opacity: 0; transition: opacity 0.5s;
+  will-change: transform;
+}
+.cursor-glow.on { opacity: 1; }
+
+
+
+
+
+/* ---------- หัวข้อไล่สีทอง ---------- */
+.section-heading h2 em {
+  background: linear-gradient(100deg, #8b6b33 0%, #d6b46a 38%, #fff1c2 50%, #d6b46a 62%, #8b6b33 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: aboutShimmer 4.5s linear infinite;
+}
+.contact-heading h2 em { -webkit-text-fill-color: initial; background: none; animation: none; }
+
+
+
+/* ---------- Scroll Reveal ---------- */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash, .cursor-glow, .sparkles { display: none !important; }
+  .button-gold::after, .nav-cta::after { animation: none; display: none; }
+  .section-heading h2 em { animation: none; }
+  .reveal-up { opacity: 1; transform: none; transition: none; }
+}
