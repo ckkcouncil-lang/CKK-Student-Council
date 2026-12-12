@@ -239,18 +239,14 @@
         </div>
 
  
-        <div id="overviewPage">
-
-            <div>
-
-          </section>
+               <div id="overviewPage">
 
           <div class="stat-grid">
-  <div class="stat-card"><div class="stat-top"><span>📰 ข่าวทั้งหมด</span><b>🌷</b></div><strong id="newsCount">00</strong><small>NEWS ✨</small></div>
-  <div class="stat-card"><div class="stat-top"><span>🎀 กิจกรรม</span><b>🌸</b></div><strong id="activityCount">00</strong><small>ACTIVITIES 💗</small></div>
-  <div class="stat-card"><div class="stat-top"><span>💌 ข้อเสนอแนะ</span><b>💝</b></div><strong id="feedbackCount">00</strong><small>FEEDBACK 🧸</small></div>
-  <div class="stat-card"><div class="stat-top"><span>📝 ฉบับร่าง</span><b>🖋️</b></div><strong id="draftCount">00</strong><small>DRAFTS 🌟</small></div>
-</div>
+            <div class="stat-card"><div class="stat-top"><span>📰 ข่าวทั้งหมด</span><b>🌷</b></div><strong id="newsCount">00</strong><small>NEWS ✨</small></div>
+            <div class="stat-card"><div class="stat-top"><span>🎀 กิจกรรม</span><b>🌸</b></div><strong id="activityCount">00</strong><small>ACTIVITIES 💗</small></div>
+            <div class="stat-card"><div class="stat-top"><span>💌 ข้อเสนอแนะ</span><b>💝</b></div><strong id="feedbackCount">00</strong><small>FEEDBACK 🧸</small></div>
+            <div class="stat-card"><div class="stat-top"><span>📝 ฉบับร่าง</span><b>🖋️</b></div><strong id="draftCount">00</strong><small>DRAFTS 🌟</small></div>
+          </div>
 
           <div class="dashboard-grid">
             <section class="panel">
@@ -260,17 +256,20 @@
               </div>
               <div class="recent-list" id="recentItems"></div>
             </section>
-           <section class="panel quick-panel">
-  <div class="panel-heading">
-    <div><small>🌷 QUICK ACTIONS</small><h3>ทางลัด</h3></div>
-  </div>
-  <button type="button" data-action="news"><b>📰</b><span>สร้างข่าวใหม่</span></button>
-  <button type="button" data-go="calendar"><b>🗓️</b><span>จัดการปฏิทิน</span></button>
-  <button type="button" data-action="activity"><b>🎀</b><span>เพิ่มกิจกรรม</span></button>
-  <button type="button" data-go="feedback"><b>💌</b><span>ดูข้อเสนอแนะ</span></button>
-</section>
+
+            <section class="panel quick-panel">
+              <div class="panel-heading">
+                <div><small>🌷 QUICK ACTIONS</small><h3>ทางลัด</h3></div>
+              </div>
+              <button type="button" data-action="news"><b>📰</b><span>สร้างข่าวใหม่</span></button>
+              <button type="button" data-go="calendar"><b>🗓️</b><span>จัดการปฏิทิน</span></button>
+              <button type="button" data-action="activity"><b>🎀</b><span>เพิ่มกิจกรรม</span></button>
+              <button type="button" data-go="feedback"><b>💌</b><span>ดูข้อเสนอแนะ</span></button>
+            </section>
           </div>
+
         </div>
+
 
         <!-- CALENDAR -->
         <div id="calendarPage" class="hidden">
