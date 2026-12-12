@@ -204,7 +204,8 @@
 <nav class="side-nav">
   <button class="side-link active" data-page="overview"><span>🏠</span> ภาพรวมระบบ</button>
   <button class="side-link" data-page="news"><span>📰</span> ข่าวประชาสัมพันธ์</button>
-  <button class="side-link" data-page="calendar"><span>🗓️</span> ปฏิทินกิจกรรม</button>
+   <button class="side-link" data-page="calendar"><span>🗓️</span> ปฏิทินกิจกรรม</button>
+  <button class="side-link" data-page="assembly"><span>🚩</span> การเข้าแถว</button>
   <button class="side-link" data-page="feedback"><span>💌</span> ข้อเสนอแนะ<i id="feedbackNavCount">0</i></button>
   <button class="side-link" data-page="members"><span>👑</span> คณะกรรมการ</button>
   <button class="side-link" data-page="settings"><span>⚙️</span> ตั้งค่าระบบ</button>
@@ -263,6 +264,7 @@
               </div>
               <button type="button" data-action="news"><b>📰</b><span>สร้างข่าวใหม่</span></button>
               <button type="button" data-go="calendar"><b>🗓️</b><span>จัดการปฏิทิน</span></button>
+              <button type="button" data-go="assembly"><b>🚩</b><span>การเข้าแถว</span></button>
               <button type="button" data-action="activity"><b>🎀</b><span>เพิ่มกิจกรรม</span></button>
               <button type="button" data-go="feedback"><b>💌</b><span>ดูข้อเสนอแนะ</span></button>
             </section>
@@ -305,6 +307,26 @@
               <div class="panel-body"><div class="cal-events-list" id="calEventsList"></div></div>
             </section>
           </div>
+        </div>
+
+                <!-- ASSEMBLY -->
+        <div id="assemblyPage" class="hidden">
+          <section class="panel">
+            <div class="panel-heading">
+              <div><small>ASSEMBLY</small><h3>วันนี้เข้าแถวที่ไหน</h3></div>
+            </div>
+            <div class="panel-body">
+              <div class="cal-form">
+                <label for="asmPlace">สถานที่เข้าแถว</label>
+                <input type="text" id="asmPlace" placeholder="เช่น สนามหน้าเสาธง / โรงยิม">
+                <label for="asmNote">หมายเหตุ (ไม่บังคับ)</label>
+                <input type="text" id="asmNote" placeholder="เช่น ฝนตก เปลี่ยนเข้าแถวในอาคาร">
+                <div style="margin-top:12px">
+                  <button type="button" class="admin-primary" id="asmSaveBtn">บันทึก</button>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
 
         <!-- MANAGEMENT TABLE -->
@@ -396,7 +418,7 @@
     appBuilt = true;
     initApp();
   }
-
+   
   // ---------------------------------------------------------
   // APP
   // ---------------------------------------------------------
@@ -460,6 +482,7 @@
       overview: ["ภาพรวมระบบ", "พื้นที่จัดการข้อมูลและขับเคลื่อนกิจกรรมของสภานักเรียน", "OVERVIEW", null, "สร้างข่าวใหม่"],
       news: ["ข่าวประชาสัมพันธ์", "สร้าง แก้ไข และจัดการข่าวสารของสภานักเรียน", "NEWS MANAGER", "news", "สร้างข่าวใหม่"],
       calendar: ["ปฏิทินกิจกรรม", "จัดการตารางกิจกรรมประจำวันและสถานที่เข้าแถวของโรงเรียน", "CALENDAR", null, ""],
+     assembly: ["การเข้าแถว", "กำหนดสถานที่เข้าแถวของวันนี้", "ASSEMBLY", null, ""],
       feedback: ["ข้อเสนอแนะ", "รับฟังความคิดเห็นและข้อเสนอแนะจากนักเรียน", "FEEDBACK", null, "ตรวจสอบรายการ"],
       members: ["คณะกรรมการ", "จัดการรายชื่อ ตำแหน่ง และข้อมูลคณะกรรมการ", "COUNCIL MEMBERS", "member", "เพิ่มกรรมการ"],
       settings: ["ตั้งค่าระบบ", "จัดการข้อมูลพื้นฐานและการตั้งค่าของเว็บไซต์", "SETTINGS", null, "บันทึกการตั้งค่า"]
@@ -570,12 +593,14 @@
       $("mainActionText").textContent = config[page][4];
       $("mainAction").classList.toggle("hidden", !config[page][3] && page !== "overview");
 
-      $("overviewPage").classList.toggle("hidden", page !== "overview");
+       $("overviewPage").classList.toggle("hidden", page !== "overview");
       $("calendarPage").classList.toggle("hidden", page !== "calendar");
-      $("managementPage").classList.toggle("hidden", page === "overview" || page === "calendar");
+      $("assemblyPage").classList.toggle("hidden", page !== "assembly");
+      $("managementPage").classList.toggle("hidden", ["overview", "calendar", "assembly"].includes(page));
       $("sidebar").classList.remove("open");
 
-      if (page === "calendar") renderCalList();
+        if (page === "calendar") renderCalList();
+      else if (page === "assembly") loadAssembly();
       else if (page !== "overview") renderTable();
       host.scrollTop = 0;
     }
@@ -713,6 +738,21 @@
 
     $("calCancelEdit").addEventListener("click", resetCalForm);
     $("calFilterMonth").addEventListener("change", renderCalList);
+
+        // ---------- การเข้าแถว ----------
+    function loadAssembly() {
+      const a = settings.assembly || {};
+      $("asmPlace").value = a.place || "";
+      $("asmNote").value = a.note || "";
+    }
+    $("asmSaveBtn").addEventListener("click", () => {
+      settings.assembly = {
+        place: $("asmPlace").value.trim(),
+        note: $("asmNote").value.trim(),
+        updated: new Date().toISOString()
+      };
+      if (save()) toast("บันทึกที่เข้าแถวแล้ว (อย่าลืมกดเผยแพร่)");
+    });
 
     $("calExportBtn").addEventListener("click", () => {
       $("calExportCode").value = `const calendarEvents = ${JSON.stringify(calendarEvents, null, 2)};`;
@@ -980,3 +1020,7 @@
   });
   if (location.hash === "#admin") window.addEventListener("load", () => openAdmin());
 })();
+
+
+
+
