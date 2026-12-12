@@ -7,7 +7,7 @@ import {
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-const DAILY_LIMIT = 30;
+const DAILY_LIMIT = 50;
 const TELEGRAM_BRIDGE_URL =
   "https://script.google.com/macros/s/AKfycbyWBy4zerLk6JnTH7QjSZGw1A0llY5IRowG0vVDr4pDWX6s4Ub_h6PZLIcX941Kw40j5w/exec";
 
