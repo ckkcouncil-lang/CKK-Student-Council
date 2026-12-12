@@ -354,25 +354,31 @@
           <button type="button" id="closeModal" aria-label="ปิด">×</button>
         </div>
         <form id="editorForm">
-          <label for="itemTitle">หัวข้อ</label>
+          <label for="itemTitle" id="lblTitle">หัวข้อ</label>
           <input id="itemTitle" name="title" type="text" required>
 
           <label for="itemCategory">หมวดหมู่</label>
           <select id="itemCategory" name="category">
             <option>ประชาสัมพันธ์</option><option>ประกาศ</option><option>กิจกรรม</option>
-            <option>ข่าวสาร</option><option>จิตอาสา</option>
+            <option>ข่าวสาร</option><option>จิตอาสา</option><option>พี่สภาปั้นพอร์ต</option>
           </select>
 
-          <label for="itemDescription">รายละเอียด</label>
+          <label for="itemDescription" id="lblDesc">รายละเอียด</label>
           <textarea id="itemDescription" name="description" rows="4" required></textarea>
 
-          <label for="itemDate">วันที่</label>
+          <label for="itemDate" id="lblDate">วันที่</label>
           <input id="itemDate" name="date" type="date">
 
-          <label for="itemLink">ลิงก์ปลายทาง (ไม่บังคับ)</label>
+          <div id="endDateWrap" class="hidden">
+            <label for="itemEndDate">วันสิ้นสุดรับสมัคร <span style="color:#94a3b8;font-weight:400">(ไม่บังคับ)</span></label>
+            <input id="itemEndDate" type="date">
+          </div>
+
+          <label for="itemLink" id="lblLink">ลิงก์ปลายทาง (ไม่บังคับ)</label>
           <input id="itemLink" name="link" type="text" placeholder="https://... หรือ #activities">
 
-          <label>รูปภาพ (สูงสุด 10 รูป รูปแรก = รูปปก)</label>
+          <label id="lblImages">รูปภาพ (สูงสุด 10 รูป รูปแรก = รูปปก)</label>
+
           <div style="display:flex;gap:8px">
             <input id="itemImageUrl" type="text" placeholder="ลิงก์รูป หรือชื่อไฟล์ เช่น ckk69.jpeg">
             <button type="button" class="admin-secondary" id="addImageUrlBtn" style="white-space:nowrap">เพิ่ม</button>
@@ -768,6 +774,29 @@
       toast("คัดลอกโค้ด calendarEvents แล้ว");
     });
 
+
+
+
+    const PF_CAT = "พี่สภาปั้นพอร์ต";
+    const gray = t => ` <span style="color:#94a3b8;font-weight:400">${t}</span>`;
+    function applyCategoryMode() {
+      const pf = $("itemCategory").value === PF_CAT && editorType === "news";
+      $("lblTitle").textContent = pf ? "ชื่อประกาศ" : "หัวข้อ";
+      $("itemTitle").placeholder = pf ? "เช่น การแข่งขันโครงงานวิทยาศาสตร์ระดับประเทศ" : "";
+      $("lblImages").textContent = pf ? "รูปโปสเตอร์ (สูงสุด 10 รูป รูปแรก = รูปปก)" : "รูปภาพ (สูงสุด 10 รูป รูปแรก = รูปปก)";
+      $("lblDesc").textContent = pf ? "รายละเอียดและคุณสมบัติ" : "รายละเอียด";
+      $("itemDescription").placeholder = pf ? "รายละเอียดโครงการ คุณสมบัติผู้สมัคร และเงื่อนไข..." : "";
+      $("lblDate").innerHTML = pf ? "วันเปิดรับสมัคร" + gray("(ไม่บังคับ)") : "วันที่";
+      $("endDateWrap").classList.toggle("hidden", !pf);
+      $("lblLink").innerHTML = pf ? "ลิงก์สมัคร / เว็บไซต์ต้นทาง" + gray("(ไม่บังคับ)") : "ลิงก์ปลายทาง (ไม่บังคับ)";
+      $("itemLink").placeholder = pf ? "https://..." : "https://... หรือ #activities";
+    }
+    $("itemCategory").addEventListener("change", applyCategoryMode);
+
+
+
+
+
     // ---------- ฟอร์มเพิ่ม/แก้ไขข่าวและกิจกรรม ----------
     function openEditor(type, id = null) {
       if (type !== "news" && type !== "activity") { toast("ส่วนนี้เป็นข้อมูลตัวอย่าง ยังไม่ได้เชื่อมฐานข้อมูล"); return; }
@@ -780,6 +809,8 @@
       $("itemDescription").value = item?.description || "";
       $("itemDate").value = /^\d{4}-\d{2}-\d{2}$/.test(item?.date || "") ? item.date : "";
       $("itemLink").value = item?.link || "";
+      $("itemEndDate").value = /^\d{4}-\d{2}-\d{2}$/.test(item?.endDate || "") ? item.endDate : "";
+      applyCategoryMode();
       $("publishNow").checked = item ? item.status !== "draft" : true;
       editorImages = Array.isArray(item?.images) && item.images.length ? [...item.images] : (item?.image ? [item.image] : []);
       $("itemImageUrl").value = "";
@@ -1024,3 +1055,217 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(function () {
+  "use strict";
+  const PF_CAT = "พี่สภาปั้นพอร์ต";
+  const INITIAL = 2;   // จำนวนข่าวที่โชว์ก่อนกด "ดูเพิ่มเติม" (แก้เลขนี้ได้)
+  const MAX = 18;      // จำนวนข่าวสูงสุดที่โชว์เมื่อกดดูเพิ่มเติม
+
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+
+  function poster(title, tag) {
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'>
+      <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+        <stop offset='0' stop-color='#183457'/><stop offset='1' stop-color='#091629'/>
+      </linearGradient></defs>
+      <rect width='800' height='600' fill='url(#g)'/>
+      <text x='740' y='360' fill='#d6b46a' font-size='320' text-anchor='end' opacity='.14'>✳</text>
+      <text x='60' y='90' fill='#d6b46a' font-family='sans-serif' font-size='22' letter-spacing='4'>${tag}</text>
+      <rect x='60' y='440' width='70' height='4' fill='#d6b46a'/>
+      <text x='60' y='510' fill='#ffffff' font-family='sans-serif' font-size='48' font-weight='700'>${title}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  const SAMPLES = [
+    {
+      title: "เริ่มปั้นพอร์ตอย่างไรดี? 5 ขั้นตอนสำหรับมือใหม่",
+      category: PF_CAT,
+      date: "ตัวอย่าง",
+      description: "ค้นหาสิ่งที่ชอบ เลือกกิจกรรม เก็บผลงานอย่างเป็นระบบ และเรียบเรียงให้พร้อมยื่นสมัคร พี่สภาจะมาแนะนำทีละขั้น",
+      link: "#contact",
+      image: poster("เริ่มปั้นพอร์ต 5 ขั้นตอน", "CKSC · PORTFOLIO GUIDE")
+    },
+    {
+      title: "รวมค่ายและโครงการเปิดรับสมัคร สำหรับสร้างผลงาน",
+      category: PF_CAT,
+      date: "ตัวอย่าง",
+      description: "ติดตามประกาศค่าย กิจกรรมของมหาวิทยาลัย และการแข่งขันที่เปิดรับสมัคร พร้อมวิธีนำไปใส่ในพอร์ตโฟลิโอ",
+      link: "#feedback",
+      image: poster("ค่าย · มหาวิทยาลัย · เวทีแข่งขัน", "CKSC · OPEN CALL")
+    }
+  ];
+
+  function readNews() {
+    try {
+      const v = JSON.parse(localStorage.getItem("cksc_news_v1"));
+      if (Array.isArray(v)) return v;
+    } catch {}
+    const d = window.CKSC_DATA && window.CKSC_DATA.news;
+    return Array.isArray(d) ? d : [];
+  }
+
+  const visible = x => x && !["draft", "unpublished", "hidden"].includes(String(x.status || "").toLowerCase());
+
+  const imagesOf = item => {
+    const out = (Array.isArray(item.images) ? item.images : []).filter(Boolean);
+    if (!out.length && item.image) out.push(item.image);
+    return out;
+  };
+
+  const linkOf = item => {
+    const s = String(item.link || "").trim();
+    return /^(https?:\/\/|#|\/|\.\/|\.\.\/)/i.test(s) ? s : "";
+  };
+
+  const SHORT_MONTHS = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+  function fmtDate(v) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || ""));
+    return m ? `${Number(m[3])} ${SHORT_MONTHS[Number(m[2]) - 1]} ${Number(m[1]) + 543}` : String(v || "");
+  }
+
+  let items = [];
+  let expanded = false;
+
+  function card(item, i) {
+    const imgs = imagesOf(item);
+    const image = imgs[0] || "";
+    const extra = imgs.length - 1;
+    const link = linkOf(item);
+    const date = fmtDate(item.date);
+    const external = /^https?:\/\//i.test(link);
+
+    let open, close;
+    if (extra > 0) {
+      open = `<article class="news-card has-gallery" data-pf-index="${i}" role="button" tabindex="0">`;
+      close = "</article>";
+    } else if (link) {
+      open = `<a class="news-card has-link" href="${esc(link)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>`;
+      close = "</a>";
+    } else {
+      open = `<article class="news-card">`;
+      close = "</article>";
+    }
+    const hint = extra > 0 ? "ดูรูปเพิ่มเติม" : (link ? "ดูรายละเอียด " : "");
+
+    return `${open}
+      ${image ? `<div class="news-cover">
+        <img src="${esc(image)}" alt="${esc(item.title)}" loading="lazy">
+        <span class="cover-type">พี่สภาปั้นพอร์ต</span>
+        <span class="cover-date">${esc(date)}</span>
+      </div>` : ""}
+      <div class="news-body">
+        <div class="news-meta">
+          <span class="category-pill">${esc(item.category || PF_CAT)}</span>
+          <span>${esc(date)}</span>
+        </div>
+        <h3>${esc(item.title)}</h3>
+        <p>${esc(item.description || "")}</p>
+        ${hint ? `<span class="news-link-hint">${extra > 0 ? `<span class="news-photo-count">+${extra} รูป</span>` : ""}${hint}</span>` : ""}
+      </div>
+    ${close}`;
+  }
+
+  function render() {
+    const grid = document.getElementById("portfolioGrid");
+    if (!grid) return;
+
+    const real = readNews().filter(n => n.category === PF_CAT && visible(n));
+    items = (real.length ? real : SAMPLES).slice(0, MAX);
+
+    const shown = expanded ? items : items.slice(0, INITIAL);
+    grid.innerHTML = shown.map((item, i) => card(item, i)).join("");
+
+    grid.querySelectorAll("img").forEach(img =>
+      img.addEventListener("error", () => (img.closest(".news-cover") || img).remove(), { once: true }));
+
+    const btn = document.getElementById("pfMore");
+    if (btn) {
+      btn.hidden = items.length <= INITIAL;   // มีข่าวเกินที่โชว์ ปุ่มถึงจะขึ้น
+      btn.classList.toggle("open", expanded);
+      const t = document.getElementById("pfMoreText");
+      if (t) t.textContent = expanded ? "ย่อกลับ" : "ดูเพิ่มเติม";
+    }
+  }
+
+  function bind() {
+    const grid = document.getElementById("portfolioGrid");
+    const btn = document.getElementById("pfMore");
+
+    btn?.addEventListener("click", () => { expanded = !expanded; render(); });
+
+    if (!grid) return;
+    const open = card => {
+      if (typeof window.CKSC_openNews === "function")
+        window.CKSC_openNews(items[Number(card.dataset.pfIndex)], card);
+    };
+    grid.addEventListener("click", e => {
+      const c = e.target.closest("[data-pf-index]");
+      if (c) open(c);
+    });
+    grid.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const c = e.target.closest("[data-pf-index]");
+      if (!c) return;
+      e.preventDefault();
+      open(c);
+    });
+  }
+
+  // ตัวหนังสือขยับ: พิมพ์ทีละตัว -> ค้าง -> ลบ -> วนซ้ำ
+  function typing() {
+    const el = document.getElementById("pfTyping");
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const text = el.textContent.trim();
+    const chars = window.Intl && Intl.Segmenter
+      ? [...new Intl.Segmenter("th", { granularity: "grapheme" }).segment(text)].map(s => s.segment)
+      : Array.from(text);
+
+    let i = 0, dir = 1;
+    el.textContent = "";
+    (function tick() {
+      i += dir;
+      el.textContent = chars.slice(0, i).join("");
+      let delay = dir > 0 ? 130 : 60;
+      if (i >= chars.length) { dir = -1; delay = 2600; }
+      else if (i <= 0) { dir = 1; delay = 500; }
+      setTimeout(tick, delay);
+    })();
+  }
+
+  function init() { render(); bind(); typing(); }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  window.addEventListener("load", () => setTimeout(render, 800));
+  window.addEventListener("cksc:data", render);
+})();
+  function rangeText(item) {
+    const s = fmtDate(item.date), e = fmtDate(item.endDate);
+    if (item.endDate && item.date && s !== "ตัวอย่าง") return `รับสมัคร ${s} – ${e}`;
+    if (item.endDate) return `ปิดรับสมัคร ${e}`;
+    return s;
+  }
+  
