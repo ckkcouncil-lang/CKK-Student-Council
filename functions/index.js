@@ -1,14 +1,14 @@
 const { onDocumentCreated } = require("firebase-functions/v2/firestore");
 const { defineSecret } = require("firebase-functions/params");
 
-const BOT_TOKEN = defineSecret("8732327586:AAFWiZKxUn98Kn6uNH2ud8Bzo9UvJfbiMnQ");
-const CHAT_ID = defineSecret("-1005930708514");
+const BOT_TOKEN = defineSecret("TELEGRAM_BOT_TOKEN");
+const CHAT_ID = defineSecret("TELEGRAM_CHAT_ID");
 
 exports.notifyFeedback = onDocumentCreated(
   {
     document: "feedback/{id}",
     secrets: [BOT_TOKEN, CHAT_ID],
-    region: "asia-southeast1" // ต้องตรงกับตำแหน่งของ Firestore (ดูในหน้า Firestore Console)
+    region: "asia-southeast1" // ต้องตรงกับตำแหน่งของ Firestore
   },
   async (event) => {
     const data = event.data && event.data.data();
