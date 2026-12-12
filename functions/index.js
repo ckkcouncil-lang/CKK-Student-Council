@@ -2,7 +2,7 @@ const { onDocumentCreated } = require("firebase-functions/v2/firestore");
 const { defineSecret } = require("firebase-functions/params");
 
 const BOT_TOKEN = defineSecret("8732327586:AAFWiZKxUn98Kn6uNH2ud8Bzo9UvJfbiMnQ");
-const CHAT_ID = defineSecret("-100593070851");
+const CHAT_ID = defineSecret("-1005930708514");
 
 exports.notifyFeedback = onDocumentCreated(
   {
