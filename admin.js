@@ -130,17 +130,17 @@
       <div class="auth-login-overlay" style="position:absolute">
         <section class="auth-login-card">
           <div class="auth-brand">
-         
+           
           </div>
           <div class="auth-heading">
-            <small>ADMINISTRATION PORTAL</small>
+            <small>ADMINCKK</small>
             <h1>เข้าสู่ระบบสำหรับสภานักเรียน</h1>
             <p>กรุณากรอกอีเมลและรหัสผ่านเพื่อเข้าใช้งาน</p>
           </div>
           <form id="adminLoginForm">
             <div class="auth-field">
               <label for="adminEmail">อีเมลผู้ดูแลระบบ</label>
-              <div class="auth-input-wrap"><input type="email" id="adminEmail" placeholder="กรอกอีเมลของคุณ" autocomplete="username" required></div>
+              <div class="auth-input-wrap"><input type="email" id="adminEmail" placeholder="กรอกอีเมล" autocomplete="username" required></div>
             </div>
             <div class="auth-field">
               <label for="adminPassword">รหัสผ่าน</label>
@@ -195,20 +195,22 @@
   <div class="admin-body">
     <aside class="sidebar" id="sidebar">
       <div class="admin-brand">
-        <span class="admin-mark">CK</span>
+        <span class="admin-mark">
+  <img src="polo.png" alt="CKSC Logo">
+</span>
         <span><b>CKSC ADMIN</b><small>Student Council</small></span>
       </div>
       <p class="sidebar-label">เมนูหลัก</p>
-      <nav class="side-nav">
-<button class="side-link active" data-page="overview"><span>🏠</span> ภาพรวมระบบ</button>
-<button class="side-link" data-page="news"><span>📰</span> ข่าวประชาสัมพันธ์</button>
-<button class="side-link" data-page="calendar"><span>🗓️</span> ปฏิทินกิจกรรม</button>
-<button class="side-link" data-page="feedback"><span>🎀💌</span> ข้อเสนอแนะ<i id="feedbackNavCount">0</i></button>
-<button class="side-link" data-page="members"><span>👑</span> คณะกรรมการ</button>
-<button class="side-link" data-page="settings"><span>⚙️</span> ตั้งค่าระบบ</button>
-      </nav>
+<nav class="side-nav">
+  <button class="side-link active" data-page="overview"><span>🏠</span> ภาพรวมระบบ</button>
+  <button class="side-link" data-page="news"><span>📰</span> ข่าวประชาสัมพันธ์</button>
+  <button class="side-link" data-page="calendar"><span>🗓️</span> ปฏิทินกิจกรรม</button>
+  <button class="side-link" data-page="feedback"><span>💌</span> ข้อเสนอแนะ<i id="feedbackNavCount">0</i></button>
+  <button class="side-link" data-page="members"><span>👑</span> คณะกรรมการ</button>
+  <button class="side-link" data-page="settings"><span>⚙️</span> ตั้งค่าระบบ</button>
+</nav>
       <div class="sidebar-bottom">
-
+     
       </div>
     </aside>
 
@@ -236,17 +238,19 @@
           </div>
         </div>
 
-        <!-- OVERVIEW -->
+ 
         <div id="overviewPage">
+
             <div>
+
           </section>
 
           <div class="stat-grid">
-<div class="stat-card"><div class="stat-top"><span>ข่าวทั้งหมด</span><b>📰</b></div><strong id="newsCount">00</strong><small>NEWS 🌷</small></div>
-<div class="stat-card"><div class="stat-top"><span>กิจกรรม</span><b>🎀</b></div><strong id="activityCount">00</strong><small>ACTIVITIES ✨</small></div>
-<div class="stat-card"><div class="stat-top"><span>ข้อเสนอแนะ</span><b>💌</b></div><strong id="feedbackCount">00</strong><small>FEEDBACK 💗</small></div>
-<div class="stat-card"><div class="stat-top"><span>ฉบับร่าง</span><b>📝</b></div><strong id="draftCount">00</strong><small>DRAFTS 🧸</small></div>
-          </div>
+  <div class="stat-card"><div class="stat-top"><span>📰 ข่าวทั้งหมด</span><b>🌷</b></div><strong id="newsCount">00</strong><small>NEWS ✨</small></div>
+  <div class="stat-card"><div class="stat-top"><span>🎀 กิจกรรม</span><b>🌸</b></div><strong id="activityCount">00</strong><small>ACTIVITIES 💗</small></div>
+  <div class="stat-card"><div class="stat-top"><span>💌 ข้อเสนอแนะ</span><b>💝</b></div><strong id="feedbackCount">00</strong><small>FEEDBACK 🧸</small></div>
+  <div class="stat-card"><div class="stat-top"><span>📝 ฉบับร่าง</span><b>🖋️</b></div><strong id="draftCount">00</strong><small>DRAFTS 🌟</small></div>
+</div>
 
           <div class="dashboard-grid">
             <section class="panel">
@@ -256,13 +260,15 @@
               </div>
               <div class="recent-list" id="recentItems"></div>
             </section>
-            <section class="panel quick-panel">
-             <div class="panel-heading"><div><small>🌷 QUICK ACTIONS</small><h3>ทางลัด</h3></div></div>
-            <button type="button" data-action="news"><b>📰</b><span>สร้างข่าวใหม่</span></button>
-            <button type="button" data-go="calendar"><b>🗓️</b><span>จัดการปฏิทิน</span></button>
-            <button type="button" data-action="activity"><b>🎀</b><span>เพิ่มกิจกรรม</span></button>
-            <button type="button" data-go="feedback"><b>💌</b><span>ดูข้อเสนอแนะ</span></button>
-            </section>
+           <section class="panel quick-panel">
+  <div class="panel-heading">
+    <div><small>🌷 QUICK ACTIONS</small><h3>ทางลัด</h3></div>
+  </div>
+  <button type="button" data-action="news"><b>📰</b><span>สร้างข่าวใหม่</span></button>
+  <button type="button" data-go="calendar"><b>🗓️</b><span>จัดการปฏิทิน</span></button>
+  <button type="button" data-action="activity"><b>🎀</b><span>เพิ่มกิจกรรม</span></button>
+  <button type="button" data-go="feedback"><b>💌</b><span>ดูข้อเสนอแนะ</span></button>
+</section>
           </div>
         </div>
 
