@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091629">
+  <meta name="description" content="เว็บไซต์สภานักเรียนโรงเรียนจักรคำคณาทร">
+  <title>CKSC | Chakkham Student Council</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- ฟอนต์ต้องโหลดที่หน้าหลักเท่านั้น (หลังบ้านใช้ฟอนต์ชุดเดียวกันนี้ผ่าน Shadow DOM) -->
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style-additions.css">
+
+</head>
+
+<body>
+
+  <!-- ANNOUNCEMENT -->
+  <div class="announcement">
+    <span class="announcement-dot"></span>
+    CHAKKHAM STUDENT COUNCIL
+    <span class="announcement-sep">/</span>
+    LISTEN · CONNECT · CHANGE
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a class="brand" href="#home">
+      <img src="polo.png" alt="CKSC Logo" class="brand-logo">
+      <span class="brand-copy">
+        <b id="siteBrandName">STUDENT COUNCIL</b>
+        <small id="siteSchoolName">โรงเรียนจักรคำคณาทร</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู" aria-expanded="false">
+      <i></i><i></i><i></i>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a class="nav-link active" href="#home">หน้าหลัก</a>
+      <a class="nav-link" href="#about">เกี่ยวกับเรา</a>
+      <a class="nav-link" href="#news">ข่าวสาร</a>
+      <a class="nav-link" href="#activities">กิจกรรม</a>
+      <a class="nav-link" href="#feedback">ความคิดเห็น</a>
+      <button type="button" class="nav-login" data-admin-open><i class="fa-solid fa-lock"></i> เข้าสู่ระบบ</button>
+      <a class="nav-cta" href="#contact">ติดต่อสภา ↗</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO SLIDER -->
+    <section class="hero" id="home">
+      <div class="hero-slider">
+        <img src="ckk69.jpeg" class="hero-slide active" alt="บรรยากาศโรงเรียนจักรคำคณาทร">
+        <img src="ckk692.jpg" class="hero-slide" alt="กิจกรรมภายในโรงเรียน">
+        <img src="ckk693.jpeg" class="hero-slide" alt="กิจกรรมนักเรียนจักรคำ">
+        <img src="ckk694.jpg" class="hero-slide" alt="บรรยากาศโรงเรียน">
+      </div>
+
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow" id="heroEyebrow">คณะกรรมการสภานักเรียนโรงเรียนจักรคำคณาทร</p>
+
+        <h1>
+          CHAKKHAM<br>
+          <em>STUDENT COUNCIL</em>
+        </h1>
+
+        <p class="hero-description">
+          คณะกรรมการสภานักเรียน<br>
+          ร่วมรับฟัง เชื่อมโยง และสร้างสรรค์<br>
+          สิ่งดี ๆ ให้กับโรงเรียนจักรคำคณาทร
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-gold" href="#about">รู้จักสภานักเรียน</a>
+          <a class="button button-ghost" href="#news">ข่าวประชาสัมพันธ์</a>
+        </div>
+      </div>
+
+      <div class="hero-slider-controls">
+        <div class="hero-dots" id="heroDots"></div>
+        <span class="hero-slide-counter" id="heroCounter"></span>
+      </div>
+
+      <div class="hero-scroll"></div>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="section about-section" id="about">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow eyebrow-dark"></p>
+          <h2>รู้จักเรา<span class="gold-dot">.</span><br><em>สภานักเรียน</em></h2>
+        </div>
+
+        <div class="heading-side">
+          <p>
+            สภานักเรียนเป็นตัวแทนของนักเรียน
+            ที่พร้อมรับฟังความคิดเห็น 
+            ประสานงานและร่วมพัฒนาโรงเรียนไปด้วยกัน
+          </p>
+        </div>
+      </div>
+
+      <!-- แกลเลอรีรูปสภานักเรียน (เลื่อนเองอัตโนมัติทีละรูป) -->
+      <div class="council-gallery reveal" id="councilGallery">
+        <div class="cg-track" tabindex="0" aria-label="รูปภาพสภานักเรียน">
+          <figure class="cg-item">
+            <img src="dyc7.jpeg" alt="สภานักเรียนโรงเรียนจักรคำคณาทร" loading="lazy" onerror="this.closest('.cg-item').remove()">
+          </figure>
+          <figure class="cg-item">
+            <img src="dyc3.jpeg" alt="กิจกรรมสภานักเรียน" loading="lazy" onerror="this.closest('.cg-item').remove()">
+          </figure>
+          <figure class="cg-item">
+            <img src="dyc2.jpg" alt="คณะกรรมการสภานักเรียน" loading="lazy" onerror="this.closest('.cg-item').remove()">
+          </figure>
+          <figure class="cg-item">
+            <img src="dyc4.jpeg" alt="ทีมสภานักเรียน" loading="lazy" onerror="this.closest('.cg-item').remove()">
+          </figure>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="purpose-strip reveal">
+          <div class="purpose-top">
+            <span class="gold-label">OUR PURPOSE</span>
+            <span></span>
+          </div>
+          <h3>ทุกเสียงมีความหมาย<br>ทุกความคิดสร้างการเปลี่ยนแปลง</h3>
+          <p>
+            เรามุ่งมั่นทำหน้าที่เป็นสื่อกลางระหว่างนักเรียน
+            และโรงเรียน พร้อมผลักดันข้อเสนอแนะให้เกิดการพัฒนา
+            อย่างสร้างสรรค์และเป็นรูปธรรม
+          </p>
+        </div>
+
+        <div class="values-stack reveal">
+          <div class="value-row">
+            <span ><i ></i></span>
+            <div>
+              <small>CONNECT</small>
+              <h3>เป็นตัวกลางเชื่อมเสียงของนักเรียนให้ส่งตรงถึงโรงเรียนอย่างเข้าใจ</h3>
+              <p></p>
+            </div>
+            <b></b>
+          </div>
+          <div class="value-row">
+            <span ></i></span>
+            <div>
+              <small>KEEP LISTENING</small>
+              <h3>เปิดพื้นที่ปลอดภัย รับฟังทุกความคิดเห็นอย่างต่อเนื่องโดยไม่ปิดกั้น</h3>
+              <p></p>
+            </div>
+            <b></b>
+          </div>
+          <div class="value-row">
+            <span ><i ></i></span>
+            <div>
+              <small>KICKSTART CHANGE</small>
+              <h3>เริ่มลงมือทำจริง ผลักดันทุกข้อเสนอแนะให้เกิดการพัฒนาที่เป็นรูปธรรม</h3>
+              <p></p>
+            </div>
+            <b></b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section class="section news-section" id="news">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow eyebrow-dark">Student Council Announcement</p>
+          <h2>ข่าวสารการประกาศ<span class="gold-dot">.</span><br><em>สภานักเรียน</em></h2>
+        </div>
+
+        <div class="heading-side">
+          <p>
+            ติดตามความเคลื่อนไหว ข่าวประชาสัมพันธ์
+            และเรื่องราวจากสภานักเรียนอย่างรวดเร็ว
+          </p>
+          <span>ckk</span>
+        </div>
+      </div>
+
+      <div class="news-grid" id="newsGrid">
+        <p class="empty-state">กำลังโหลดข่าวสาร...</p>
+      </div>
+
+      <div class="section-bottom">
+        <span>กิจกรรมภายในเดือนนี้</span>
+        <span>ของโรงเรียนจักรคำคณาทร</span>
+      </div>
+    </section>
+
+
+    <!-- SCHOOL CALENDAR -->
+    <section class="section calendar-section" id="activities">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow eyebrow-dark">SCHOOL SCHEDULE</p>
+          <h2>ปฏิทิน<br><em>กิจกรรมโรงเรียน</em></h2>
+        </div>
+
+        <p class="section-intro">
+          ตรวจสอบกิจกรรมและสถานที่เข้าแถว
+          ประจำวันของโรงเรียน
+        </p>
+      </div>
+
+      <div class="calendar-container">
+        <div class="calendar-header">
+          <div>
+            <p class="calendar-label">CHAKKHAM STUDENT COUNCIL</p>
+            <h3 id="calendarMonth">ธันวาคม 2569</h3>
+            <p class="calendar-subtitle">SCHOOL CALENDAR</p>
+          </div>
+
+          <div class="calendar-controls">
+            <button id="prevMonth" aria-label="เดือนก่อน"><i class="fa-solid fa-chevron-left"></i></button>
+            <button id="nextMonth" aria-label="เดือนถัดไป"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <div class="calendar-grid">
+          <div class="calendar-weekdays">
+            <span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span>
+          </div>
+          <div class="calendar-days" id="calendarDays"></div>
+        </div>
+
+        <div class="calendar-legend">
+          <span class="legend-dot"></span>
+          <span>วันที่มีกิจกรรม</span>
+        </div>
+
+        <div class="calendar-detail" id="calendarDetail">
+          <div class="detail-heading">
+            <div>
+              <p class="detail-label">SELECTED DATE</p>
+              <h3 id="selectedDate">เลือกวันที่</h3>
+            </div>
+            <span class="detail-icon"><i class="fa-regular fa-calendar-check"></i></span>
+          </div>
+          <div id="selectedActivities" class="selected-activities"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section class="section feedback-section" id="feedback">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow eyebrow-dark">WE WANT TO HEAR YOU</p>
+          <h2>สภานักเรียน<br>เป็นกระบอกเสียง<br><em>ของนักเรียนทุกคน</em></h2>
+        </div>
+
+        <p class="section-intro">
+          มีข้อเสนอแนะหรืออยากให้โรงเรียนพัฒนาเรื่องใด
+          ส่งความคิดเห็นถึงสภานักเรียนได้โดยตรงและเป็นส่วนหนึ่งของการพัฒนาโรงเรียนจักรคำคณาทร
+        </p>
+      </div>
+
+      <form class="feedback-form reveal" id="feedbackForm">
+        <div class="form-title">
+          <div>
+            <small>แจ้งปัญหาหรืออยากให้พัฒนาอะไร</small>
+            <h3>ส่งความคิดเห็นได้เลย</h3>
+          </div>
+        </div>
+
+        <label for="feedbackType">หัวข้อความคิดเห็น</label>
+        <select id="feedbackType" name="type" required>
+          <option value="">เลือกหัวข้อ</option>
+          <option>ข้อเสนอแนะ</option>
+          <option>แจ้งปัญหา</option>
+          <option>ความคิดเห็นเกี่ยวกับกิจกรรม</option>
+          <option>อื่น ๆ</option>
+        </select>
+
+        <label for="feedbackMessage">รายละเอียด</label>
+        <textarea id="feedbackMessage" name="message" rows="5" placeholder="เขียนความคิดเห็นของคุณที่นี่..." required></textarea>
+
+  
+
+        <button class="button button-gold submit-button" type="submit">ส่งความคิดเห็น</button>
+
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+      <div class="section contact-inner">
+        <div class="contact-top">
+          <div class="contact-heading reveal">
+            <p class="eyebrow">Student Council</p>
+            <h2>ติดต่อเรา<br><em>พูดคุยกับสภานักเรียน</em></h2>
+            <p>
+              หากมีข้อสงสัย ข้อเสนอแนะ หรือต้องการประสานงาน
+              สามารถติดต่อสภานักเรียนได้ผ่านช่องทางต่าง ๆ
+            </p>
+          </div>
+
+          <div class="contact-info-box reveal">
+            <small>CHAKKHAM STUDENT COUNCIL</small>
+            <h3>สภานักเรียนโรงเรียนจักรคำคณาทร</h3>
+            <ul>
+              <li><b>FB:</b> คณะกรรมการสภานักเรียนโรงเรียนจักรคำคณาทร จังหวัดลำพูน</li>
+              <li><b>IG:</b> ckk_student.council</li>
+              <li><b>ช่องทาง:</b> ติดตามผ่านสื่อออนไลน์ของสภานักเรียน</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <small>© <span id="year"></span> CHAKKHAM STUDENT COUNCIL</small>
+    <button type="button" class="footer-login" data-admin-open><i class="fa-solid fa-lock"></i> เข้าสู่ระบบผู้ดูแล</button>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="กลับขึ้นด้านบน">↑</button>
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- เลื่อนรูปสภานักเรียนอัตโนมัติทีละรูป -->
+  <script>
+    (function () {
+      const box = document.getElementById("councilGallery");
+      if (!box) return;
+
+      const track = box.querySelector(".cg-track");
+      const DELAY = 1500; // มิลลิวินาที (1000 = 1 วินาที)
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let timer = null, inView = false, paused = false, resumeTimer = null;
+      const count = () => track.querySelectorAll(".cg-item").length;
+
+      function advance() {
+        const n = count();
+        if (n < 2) return;
+        const w = track.clientWidth;
+        const index = Math.round(track.scrollLeft / w);
+        if (index >= n - 1) {
+          track.style.transition = "opacity .3s ease";
+          track.style.opacity = "0";
+          setTimeout(() => {
+            track.style.scrollBehavior = "auto";
+            track.scrollLeft = 0;
+            track.style.scrollBehavior = "";
+            track.style.opacity = "1";
+          }, 300);
+        } else {
+          track.scrollTo({ left: (index + 1) * w, behavior: "smooth" });
+        }
+      }
+
+      function sync() {
+        const shouldRun = inView && !paused && !document.hidden && !reduceMotion && count() > 1;
+        if (shouldRun && !timer) timer = setInterval(advance, DELAY);
+        if (!shouldRun && timer) { clearInterval(timer); timer = null; }
+      }
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(entries => { inView = entries[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe(box);
+      } else { inView = true; }
+
+      box.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { paused = true; sync(); } });
+      box.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { paused = false; sync(); } });
+      box.addEventListener("focusin", () => { paused = true; sync(); });
+      box.addEventListener("focusout", () => { paused = false; sync(); });
+      box.addEventListener("touchstart", () => { clearTimeout(resumeTimer); paused = true; sync(); }, { passive: true });
+      box.addEventListener("touchend", () => {
+        clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(() => { paused = false; sync(); }, DELAY);
+      }, { passive: true });
+
+      track.addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); track.scrollBy({ left: -track.clientWidth, behavior: "smooth" }); }
+        if (e.key === "ArrowRight") { e.preventDefault(); track.scrollBy({ left: track.clientWidth, behavior: "smooth" }); }
+      });
+
+      document.addEventListener("visibilitychange", sync);
+      track.querySelectorAll("img").forEach(img => img.addEventListener("error", () => setTimeout(sync, 0)));
+    })();
+  </script>
+
+ <script src="app.js"></script>
+<script type="module" src="ckk.js"></script>
+<script type="module" src="feedback.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
