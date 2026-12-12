@@ -40,6 +40,7 @@
       <a class="nav-link active" href="#home">หน้าหลัก</a>
       <a class="nav-link" href="#about">เกี่ยวกับเรา</a>
       <a class="nav-link" href="#news">ข่าวสาร</a>
+      <a class="nav-link" href="#portfolio">พี่สภาปั้นพอร์ต</a>
       <a class="nav-link" href="#activities">กิจกรรม</a>
       <a class="nav-link" href="#feedback">ความคิดเห็น</a>
         <button type="button" class="nav-login" data-admin-open><i class=""></i> เข้าสู่ระบบ</button>
@@ -95,7 +96,10 @@
     <div>
       <img class="about-logo" src="logodyc.png" alt="CKSC Logo">
       <p class="eyebrow eyebrow-dark"></p>
-      <h2>รู้จักเรา<span class="gold-dot">.</span><br><em>สภานักเรียน</em></h2>
+      <h2 class="about-title">
+  <span class="line l1">รู้จักเรา<span class="gold-dot">.</span></span><br>
+  <span class="line l2"><em>สภานักเรียน</em></span>
+</h2>
     </div>
 
         <div class="heading-side">
@@ -172,7 +176,8 @@
     </section>
 
 
- <!-- ASSEMBLY (เข้าแถว) -->
+
+   <!-- ASSEMBLY (เข้าแถว) -->
     <section class="assembly-card" id="assemblyCard" hidden>
       <div class="assembly-info">
         <div class="assembly-headline">
@@ -185,8 +190,9 @@
         <span class="assembly-updated" id="assemblyUpdated"></span>
       </div>
     </section>
-
     
+
+  
     <!-- NEWS -->
     <section class="section news-section" id="news">
       <div class="section-heading reveal">
@@ -207,7 +213,11 @@
       <div class="news-grid" id="newsGrid">
         <p class="empty-state">กำลังโหลดข่าวสาร...</p>
       </div>
-
+     <div class="news-more-wrap">
+        <button type="button" class="news-more" id="newsMore" hidden>
+          <span id="newsMoreText">ดูเพิ่มเติม</span> <i class="fa-solid fa-chevron-down"></i>
+        </button>
+      </div>
       <div class="section-bottom">
         <span>กิจกรรมภายในเดือนนี้</span>
         <span>ของโรงเรียนจักรคำคณาทร</span>
@@ -215,10 +225,37 @@
     </section>
 
 
-  <div class="assembly-meta">
-    <span class="assembly-updated" id="assemblyUpdated"></span>
+
+
+
+<!-- PORTFOLIO MENTOR -->
+<section class="portfolio-band" id="portfolio">
+  <div class="section">
+    <div class="section-heading reveal">
+      <div>
+        <p class="eyebrow">PORTFOLIO MENTOR CKK</p>
+        <h2 class="pf-title" aria-label="พี่สภาปั้นพอร์ต">
+          <span class="pf-typing" id="pfTyping">พี่สภาปั้นพอร์ต</span><span class="gold-dot">.</span>
+        </h2>
+      </div>
+      <div class="heading-side">
+        <p>เพราะทุกความสามารถควรมีพื้นที่ให้แสดงออก และทุกความฝันควรมีโอกาสให้ไปถึง</p>
+      </div>
+    </div>
+
+    <div class="news-grid" id="portfolioGrid">
+      <p class="empty-state">กำลังโหลด...</p>
+    </div>
+
+    <div class="pf-more-wrap">
+      <button type="button" class="pf-more" id="pfMore" hidden>
+        <span id="pfMoreText">ดูเพิ่มเติม</span> <i class="fa-solid fa-chevron-down"></i>
+      </button>
+    </div>
   </div>
 </section>
+
+
 
     <!-- SCHOOL CALENDAR -->
     <section class="section calendar-section" id="activities">
@@ -447,10 +484,14 @@
   window.addEventListener("load", () => setTimeout(render, 800));
   window.addEventListener("cksc:data", render);
 })();
+
+
+
 </script>
  <script src="app.js"></script>
 <script type="module" src="ckk.js"></script>
 <script type="module" src="feedback.js"></script>
 <script src="admin.js"></script>
+<script src="fx.js"></script>
 </body>
 </html>
