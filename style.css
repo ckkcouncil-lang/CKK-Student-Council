@@ -3218,8 +3218,8 @@ body {
 
 .about-logo {
   display: block;
-  width: 120px;
-  height: 120px;
+  width: 220px;
+  height: 220px;
   object-fit: contain;
   margin: 0 auto 16px;   /* โลโก้สภา */
 }
