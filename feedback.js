@@ -8,10 +8,25 @@ const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 const DAILY_LIMIT = 30;
+const TELEGRAM_BRIDGE_URL =
+  "https://script.google.com/macros/s/AKfycbyWBy4zerLk6JnTH7QjSZGw1A0llY5IRowG0vVDr4pDWX6s4Ub_h6PZLIcX941Kw40j5w/exec";
 
 // วันตามเวลาไทย (UTC+7) ต้องตรงกับ Firestore Rules
 function thaiDay() {
   return new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+async function notifyTelegramFeedback(topic, detail) {
+  try {
+    await fetch(TELEGRAM_BRIDGE_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ topic, detail }),
+    });
+  } catch (err) {
+    console.error("Telegram notify error:", err);
+  }
 }
 
 window.CKSC_sendFeedback = async function ({ type, message }) {
@@ -34,21 +49,6 @@ window.CKSC_sendFeedback = async function ({ type, message }) {
       day
     });
   });
+
+  await notifyTelegramFeedback(type, message);
 };
-
-
-const TELEGRAM_BRIDGE_URL =
-  "https://script.google.com/macros/s/AKfycbyWBy4zerLk6JnTH7QjSZGw1A0llY5IRowG0vVDr4pDWX6s4Ub_h6PZLIcX941Kw40j5w/exec";
-
-async function notifyTelegramFeedback(topic, detail) {
-  try {
-    await fetch(TELEGRAM_BRIDGE_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ topic, detail }),
-    });
-  } catch (err) {
-    console.error("Telegram notify error:", err);
-  }
-}
