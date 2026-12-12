@@ -35,3 +35,20 @@ window.CKSC_sendFeedback = async function ({ type, message }) {
     });
   });
 };
+
+
+const TELEGRAM_BRIDGE_URL =
+  "https://script.google.com/macros/s/AKfycbyWBy4zerLk6JnTH7QjSZGw1A0llY5IRowG0vVDr4pDWX6s4Ub_h6PZLIcX941Kw40j5w/exec";
+
+async function notifyTelegramFeedback(topic, detail) {
+  try {
+    await fetch(TELEGRAM_BRIDGE_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ topic, detail }),
+    });
+  } catch (err) {
+    console.error("Telegram notify error:", err);
+  }
+}
