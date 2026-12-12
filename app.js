@@ -307,14 +307,16 @@ function main() {
   const newsGrid = document.getElementById("newsGrid");
 
   if (newsGrid) {
-    const items = news.slice(0, 6);
+       const items = news.filter(n => n.category !== "พี่สภาปั้นพอร์ต").slice(0, 12);
+    const NEWS_INITIAL = 2;
+    let newsExpanded = false;
 
     if (!items.length) {
       newsGrid.innerHTML = emptyMessage(
         "ยังไม่มีข่าวประชาสัมพันธ์ในขณะนี้"
       );
     } else {
-      newsGrid.innerHTML = items.map((item, index) => {
+        newsGrid.innerHTML = items.map((item, index) => {
         const images = getImages(item);
         const image = images[0] || "";
         const extraCount = images.length - 1;
@@ -530,9 +532,28 @@ function main() {
       lbOpen(items[Number(card.dataset.newsIndex)], card);
     });
 
-    handleImageErrors(newsGrid);
+
+        window.CKSC_openNews = lbOpen;
+        handleImageErrors(newsGrid);
     observeReveal(newsGrid.querySelectorAll(".reveal"));
+ // จำกัดโชว์ 2 ข่าว + ปุ่มดูเพิ่มเติม
+    const moreBtn = document.getElementById("newsMore");
+    const moreText = document.getElementById("newsMoreText");
+    function applyNewsLimit() {
+      const cards = [...newsGrid.querySelectorAll(".news-card")];
+      cards.forEach((c, i) => { c.hidden = !newsExpanded && i >= NEWS_INITIAL; });
+      if (moreBtn) {
+        moreBtn.hidden = cards.length <= NEWS_INITIAL;
+        moreBtn.classList.toggle("open", newsExpanded);
+        if (moreText) moreText.textContent = newsExpanded ? "ย่อกลับ" : "ดูเพิ่มเติม";
+      }
+    }
+    moreBtn?.addEventListener("click", () => { newsExpanded = !newsExpanded; applyNewsLimit(); });
+    applyNewsLimit();
   }
+    
+
+
 
   // =========================================
   // GALLERY
@@ -1166,9 +1187,41 @@ function initCalendar() {
 
 
 
+const { onDocumentCreated } = require("firebase-functions/v2/firestore");
+const { defineSecret } = require("firebase-functions/params");
 
+const BOT_TOKEN = defineSecret("8732327586:AAFWiZKxUn98Kn6uNH2ud8Bzo9UvJfbiMnQ");
+const CHAT_ID = defineSecret("-1005930708514");
 
+exports.notifyFeedback = onDocumentCreated(
+  {
+    document: "feedback/{id}",
+    secrets: [BOT_TOKEN, CHAT_ID],
+    region: "asia-southeast1" // ต้องตรงกับตำแหน่งของ Firestore (ดูในหน้า Firestore Console)
+  },
+  async (event) => {
+    const data = event.data && event.data.data();
+    if (!data) return;
 
+    const text =
+      "📩 ความคิดเห็นใหม่ถึงสภานักเรียน\n" +
+      "หัวข้อ: " + String(data.type || "-").slice(0, 60) + "\n\n" +
+      String(data.message || "").slice(0, 500);
+
+    const res = await fetch(
+      "https://api.telegram.org/bot" + BOT_TOKEN.value() + "/sendMessage",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: CHAT_ID.value(), text })
+      }
+    );
+
+    if (!res.ok) {
+      console.error("Telegram error", res.status, await res.text());
+    }
+  }
+);
 
 
 
