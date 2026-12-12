@@ -20,6 +20,7 @@
 
 <body>
 
+ 
 
   <!-- HEADER -->
   <header class="site-header">
@@ -41,8 +42,8 @@
       <a class="nav-link" href="#news">ข่าวสาร</a>
       <a class="nav-link" href="#activities">กิจกรรม</a>
       <a class="nav-link" href="#feedback">ความคิดเห็น</a>
-      <button type="button" class="nav-login" data-admin-open><i class=""></i> เข้าสู่ระบบ</button>
-      <a class="nav-cta" href="#contact">ติดต่อสภา </a>
+        <button type="button" class="nav-login" data-admin-open><i class=""></i> เข้าสู่ระบบ</button>
+      <a class="nav-cta" href="#contact">ติดต่อสภา</a>
     </nav>
   </header>
 
@@ -89,12 +90,13 @@
 
 
     <!-- ABOUT -->
-    <section class="section about-section" id="about">
-      <div class="section-heading reveal">
-        <div>
-          <p class="eyebrow eyebrow-dark"></p>
-          <h2>รู้จักเรา<span class="gold-dot">.</span><br><em>สภานักเรียน</em></h2>
-        </div>
+<section class="section about-section" id="about">
+  <div class="section-heading reveal">
+    <div>
+      <img class="about-logo" src="polo.png" alt="CKSC Logo">
+      <p class="eyebrow eyebrow-dark"></p>
+      <h2>รู้จักเรา<span class="gold-dot">.</span><br><em>สภานักเรียน</em></h2>
+    </div>
 
         <div class="heading-side">
           <p>
@@ -196,6 +198,19 @@
       </div>
     </section>
 
+<section class="assembly-card" id="assemblyCard" hidden>
+  <div class="assembly-info">
+    <div class="assembly-headline">
+      <img class="assembly-logo" src="polo.png" alt="CKSC Logo">
+      <h3>วันนี้เข้าแถวที่ <span id="assemblyPlace">—</span></h3>
+    </div>
+    <p id="assemblyNote"></p>
+  </div>
+
+  <div class="assembly-meta">
+    <span class="assembly-updated" id="assemblyUpdated"></span>
+  </div>
+</section>
 
     <!-- SCHOOL CALENDAR -->
     <section class="section calendar-section" id="activities">
@@ -249,6 +264,8 @@
         </div>
       </div>
     </section>
+
+
 
     <!-- FEEDBACK -->
     <section class="section feedback-section" id="feedback">
@@ -389,7 +406,40 @@
       track.querySelectorAll("img").forEach(img => img.addEventListener("error", () => setTimeout(sync, 0)));
     })();
   </script>
+<script>
+(function () {
+  function readAssembly() {
+    // 1) ข้อมูลที่เผยแพร่แล้ว (window.CKSC_DATA)
+    const fromData = window.CKSC_DATA?.settings?.assembly;
+    if (fromData?.place) return fromData;
+    // 2) แคชในเครื่อง (ที่ ckk.js ดึงจาก Firebase มาเก็บ)
+    try {
+      const s = JSON.parse(localStorage.getItem("cksc_settings_v1"));
+      if (s?.assembly?.place) return s.assembly;
+    } catch {}
+    return null;
+  }
 
+  function render() {
+    const card = document.getElementById("assemblyCard");
+    const a = readAssembly();
+    if (!card || !a) return;
+    document.getElementById("assemblyPlace").textContent = a.place;
+    document.getElementById("assemblyNote").textContent = a.note || "";
+    if (a.updated) {
+      const d = new Date(a.updated);
+      document.getElementById("assemblyUpdated").textContent =
+        "อัปเดตล่าสุด " + d.toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" });
+    }
+    card.hidden = false;
+  }
+
+  render();
+  // เผื่อข้อมูลจาก Firebase มาช้ากว่าหน้าเว็บ
+  window.addEventListener("load", () => setTimeout(render, 800));
+  window.addEventListener("cksc:data", render);
+})();
+</script>
  <script src="app.js"></script>
 <script type="module" src="ckk.js"></script>
 <script type="module" src="feedback.js"></script>
