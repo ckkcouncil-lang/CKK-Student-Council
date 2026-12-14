@@ -1026,14 +1026,14 @@
           <img src="logodyc.png" alt="CKSC">
         </div>
         <div class="pb-title-wrap">
-          <div class="pb-eyebrow">CKSC PHOTO BOOTH</div>
+          <div class="pb-eyebrow">CKK PHOTO BOOTH</div>
           <h2>สภาโฟโต้</h2>
         </div>
       </div>
       <button type="button" class="pb-close" data-photo-close aria-label="ปิด">&times;</button>
     </div>
 
-    <p class="pb-lead">ถ่ายรูปสไตล์ตู้สติกเกอร์ 4 ช่อง เลือกโทนสีกล้องและลวดลายกรอบที่ชอบ พอถ่ายครบ 4 ช็อต เครื่องจะปริ้นท์แถบรูปออกมาให้ดาวน์โหลดเก็บไว้เป็นที่ระลึกได้เลย</p>
+    <p class="pb-lead">ถ่าย 4 ช็อต เลือกโทนสีและกรอบที่ชอบ ถ่ายครบแล้วรอรับแถบรูปที่ปริ้นท์ออกมา ดาวน์โหลดแล้วโพสต์สตอรี่ลง IG แท็กสภาได้เลย</p>
 
     <!-- โหมดที่ 1: สตูดิโอถ่ายภาพ -->
     <div class="pb-studio" id="pb-studio">
@@ -1131,7 +1131,7 @@
         <div class="pb-result-side">
 
           <div class="pb-download-box" id="pb-dl-box" hidden>
-            <button type="button" class="pb-dl-main" id="pb-dl">ดาวน์โหลดรูปภาพ (PNG)</button>
+            <button type="button" class="pb-dl-main" id="pb-dl">ดาวน์โหลดรูปภาพ </button>
             <div class="pb-dl-subrow">
               <button type="button" class="pb-dl-sec" id="pb-reprint">ปริ้นท์โชว์อีกครั้ง</button>
               <button type="button" class="pb-dl-sec" id="pb-share" hidden>แชร์ให้เพื่อน (LINE / IG)</button>
@@ -1794,7 +1794,7 @@
         ctx.restore();
       }
 
-      const capText = ($("cap").value || "").trim() || "CKSC Student Council";
+      const capText = ($("cap").value || "").trim() || "CKK Student Council";
       ctx.fillStyle = frame.fg;
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
