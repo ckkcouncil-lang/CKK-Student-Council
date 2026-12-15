@@ -146,7 +146,7 @@ async function enableAssemblyPush() {
     if (perm !== "granted") throw new Error("ไม่ได้รับอนุญาต (" + perm + ")");
 
     stage = "ลงทะเบียน service worker";
-    const reg = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+    const reg = await navigator.serviceWorker.register("firebase-messaging-sw.js");
     await navigator.serviceWorker.ready;
 
     stage = "ขอ token จาก FCM";
