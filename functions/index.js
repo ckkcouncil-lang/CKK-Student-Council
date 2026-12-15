@@ -45,18 +45,18 @@ exports.subscribeAssembly = onCall({ region: REGION }, async (req) => {
     throw new HttpsError("invalid-argument", "bad token");
   }
   try {
-    const res = await admin.messaging().subscribeToTopic(token, "assembly");
+    const res = await admin.messaging().subscribeToTopic([token], "assembly");
     console.log("subscribe result:", JSON.stringify(res));
     if (res.failureCount > 0) {
       const err = res.errors && res.errors[0] && res.errors[0].error;
       console.error("subscribe failed:", err && err.code, err && err.message);
-      throw new HttpsError("failed-precondition", (err && err.code) || "subscribe-failed");
+      throw new HttpsError("failed-precondition", "subscribe-failed: " + ((err && err.code) || "unknown"));
     }
     return { ok: true };
   } catch (e) {
     if (e instanceof HttpsError) throw e;
-    console.error("subscribeToTopic error:", e.code, e.message);
-    throw new HttpsError("internal", (e.code || "") + " " + (e.message || ""));
+    console.error("subscribeToTopic error:", e && e.code, e && e.message, e && e.stack);
+    throw new HttpsError("internal", "subscribeToTopic: " + ((e && e.code) || "") + " " + ((e && e.message) || String(e)));
   }
 });
 /* ---------- แอดมินแก้ที่เข้าแถว -> Push + Telegram ---------- */
