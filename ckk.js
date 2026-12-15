@@ -1,7 +1,6 @@
 /* CKSC — ชั้นข้อมูลกลาง (Firebase) ใช้ร่วมกันทั้งหน้าบ้านและหลังบ้าน
    - หน้าบ้าน: ดึงข้อมูลที่เผยแพร่จาก Firestore ลง localStorage (แคช) แล้วรีโหลดครั้งเดียว
    - ฟอร์มข้อเสนอแนะ: ส่งเข้า Firestore
-   - แจ้งเตือนที่เข้าแถว: Web Push ผ่าน FCM + Cloud Function (subscribeAssembly)
    - หลังบ้าน: window.CKSC_DB ให้ login / pushAll / pullAdminToLocal / pullPublicToLocal */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
@@ -10,10 +9,6 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getMessaging, getToken }
-  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
-import { getFunctions, httpsCallable }
-  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 /* กันโหลดซ้ำ (ถ้าฝัง <script> ซ้ำ จะไม่ผูก listener ซ้อนกัน) */
@@ -164,4 +159,4 @@ function init() {
       status: "รายการใหม่"
     }).catch(err => console.warn("[CKSC] feedback error:", err));
   });
-
+} 
