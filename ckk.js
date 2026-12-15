@@ -136,21 +136,34 @@ document.addEventListener("submit", e => {
 
 
 
-
 /* ---------------- แจ้งเตือนที่เข้าแถว (Web Push) ---------------- */
 const VAPID_KEY = "BKd_i7eX87wUXtOoQibbgRs5L_Edj2rajBDIPlhUtC6yAy3zlD6jBeZB5KbWLEbv4NtQajpCqA884IIYoWmBqFA1";
 
 async function enableAssemblyPush() {
-  const perm = await Notification.requestPermission();
-  if (perm !== "granted") throw new Error("denied");
+  let stage = "ขอสิทธิ์แจ้งเตือน";
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") throw new Error("ไม่ได้รับอนุญาต (" + perm + ")");
 
-  const reg = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
-  const token = await getToken(getMessaging(app), {
-    vapidKey: VAPID_KEY,
-    serviceWorkerRegistration: reg
-  });
-  await httpsCallable(getFunctions(app, "asia-southeast1"), "subscribeAssembly")({ token });
-  localStorage.setItem("cksc_push", "1");
+    stage = "ลงทะเบียน service worker";
+    const reg = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+    await navigator.serviceWorker.ready;
+
+    stage = "ขอ token จาก FCM";
+    const token = await getToken(getMessaging(app), {
+      vapidKey: VAPID_KEY,
+      serviceWorkerRegistration: reg
+    });
+    if (!token) throw new Error("ไม่ได้รับ token");
+
+    stage = "สมัครรับแจ้งเตือนที่เซิร์ฟเวอร์ (subscribeAssembly)";
+    await httpsCallable(getFunctions(app, "asia-southeast1"), "subscribeAssembly")({ token });
+
+    localStorage.setItem("cksc_push", "1");
+  } catch (e) {
+    e.stage = stage;
+    throw e;
+  }
 }
 
 function initPushButton() {
@@ -183,6 +196,7 @@ function initPushButton() {
       label("เปิดรับแจ้งเตือนแล้ว ✓");
     } catch (e) {
       console.warn("[CKSC] push error:", e);
+      alert("พังที่ขั้น: " + e.stage + "\n" + (e.code || "") + "\n" + (e.message || e));
       btn.disabled = false;
       label("🔔 รับแจ้งเตือนที่เข้าแถว");
     }
