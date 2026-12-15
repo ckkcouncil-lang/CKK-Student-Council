@@ -10,23 +10,24 @@ firebase.initializeApp({
 });
 
 const messaging = firebase.messaging();
+const BASE = self.registration.scope;   // โฟลเดอร์ของเว็บ เช่น https://.../ชื่อrepo/
 
 messaging.onBackgroundMessage(payload => {
   const d = payload.data || {};
   self.registration.showNotification(d.title || "สภานักเรียน", {
     body: d.body || "",
-    icon: "/polo.png",
-    badge: "/polo.png",
+    icon: BASE + "logodyc.png",
+    badge: BASE + "logodyc.png",
     tag: "assembly",
     renotify: true,
     vibrate: [200, 100, 200],
-    data: { url: "/#home" }
+    data: { url: BASE + "#home" }
   });
 });
 
 self.addEventListener("notificationclick", event => {
   event.notification.close();
-  const url = (event.notification.data && event.notification.data.url) || "/";
+  const url = (event.notification.data && event.notification.data.url) || BASE;
   event.waitUntil(
     clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
       for (const c of list) {
