@@ -139,11 +139,15 @@ document.addEventListener("submit", e => {
 /* ---------------- แจ้งเตือนที่เข้าแถว (Web Push) ---------------- */
 const VAPID_KEY = "BKd_i7eX87wUXtOoQibbgRs5L_Edj2rajBDIPlhUtC6yAy3zlD6jBeZB5KbWLEbv4NtQajpCqA884IIYoWmBqFA";
 
+
 async function enableAssemblyPush() {
   let stage = "ขอสิทธิ์แจ้งเตือน";
+
   try {
     const perm = await Notification.requestPermission();
-    if (perm !== "granted") throw new Error("ไม่ได้รับอนุญาต (" + perm + ")");
+    if (perm !== "granted") {
+      throw new Error("ไม่ได้รับอนุญาต (" + perm + ")");
+    }
 
     stage = "ลงทะเบียน service worker";
     const reg = await navigator.serviceWorker.register("firebase-messaging-sw.js");
@@ -154,44 +158,60 @@ async function enableAssemblyPush() {
       vapidKey: VAPID_KEY,
       serviceWorkerRegistration: reg
     });
+
     if (!token) throw new Error("ไม่ได้รับ token");
 
-   stage = "สมัครรับแจ้งเตือนที่เซิร์ฟเวอร์ (subscribeAssembly)";
+    stage = "สมัครรับแจ้งเตือนที่เซิร์ฟเวอร์ (subscribeAssembly)";
 
-const functions = getFunctions(app, "asia-southeast1");
-const subscribe = httpsCallable(functions, "subscribeAssembly");
+    const functions = getFunctions(app, "asia-southeast1");
+    const subscribe = httpsCallable(functions, "subscribeAssembly");
 
-try {
-  const result = await subscribe({ token });
-  console.log("[CKSC] subscribeAssembly success:", result.data);
-} catch (e) {
-  console.error("[CKSC] subscribeAssembly failed:", {
-    code: e.code,
-    message: e.message,
-    details: e.details,
-    fullError: e
-  });
-  throw e;
+    try {
+      const result = await subscribe({ token });
+      console.log("[CKSC] subscribeAssembly success:", result.data);
+    } catch (e) {
+      console.error("[CKSC] subscribeAssembly failed:", {
+        code: e.code,
+        message: e.message,
+        details: e.details,
+        fullError: e
+      });
+      throw e;
+    }
+
+    localStorage.setItem("cksc_push", "1");
+
+  } catch (e) {
+    e.stage = stage;
+    throw e;
+  }
 }
-
-localStorage.setItem("cksc_push", "1");
 
 function initPushButton() {
   const btn = document.getElementById("pushEnable");
   if (!btn) return;
-  const label = t => { btn.textContent = t; };
 
-  const supported = "Notification" in window && "serviceWorker" in navigator && "PushManager" in window;
+  const label = t => {
+    btn.textContent = t;
+  };
+
+  const supported =
+    "Notification" in window &&
+    "serviceWorker" in navigator &&
+    "PushManager" in window;
+
   if (!supported) {
     btn.disabled = true;
-    label("iPhone: กดแชร์ → เพิ่มไปยังหน้าจอโฮม แล้วเปิดจากไอคอนเพื่อรับแจ้งเตือน");
+    label("อุปกรณ์นี้ไม่รองรับการแจ้งเตือน");
     return;
   }
+
   if (Notification.permission === "granted" && localStorage.getItem("cksc_push")) {
     btn.disabled = true;
     label("เปิดรับแจ้งเตือนแล้ว ✓");
     return;
   }
+
   if (Notification.permission === "denied") {
     btn.disabled = true;
     label("การแจ้งเตือนถูกปิดไว้ในเบราว์เซอร์");
@@ -201,12 +221,19 @@ function initPushButton() {
   btn.addEventListener("click", async () => {
     btn.disabled = true;
     label("กำลังเปิด...");
+
     try {
       await enableAssemblyPush();
       label("เปิดรับแจ้งเตือนแล้ว ✓");
     } catch (e) {
       console.warn("[CKSC] push error:", e);
-      alert("พังที่ขั้น: " + e.stage + "\n" + (e.code || "") + "\n" + (e.message || e));
+
+      alert(
+        "พังที่ขั้น: " + (e.stage || "ไม่ทราบขั้นตอน") +
+        "\n" + (e.code || "") +
+        "\n" + (e.message || e)
+      );
+
       btn.disabled = false;
       label("🔔 รับแจ้งเตือนที่เข้าแถว");
     }
