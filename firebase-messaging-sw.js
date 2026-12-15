@@ -10,7 +10,7 @@ firebase.initializeApp({
 });
 
 const messaging = firebase.messaging();
-const BASE = self.registration.scope;   // โฟลเดอร์ของเว็บ เช่น https://.../ชื่อrepo/
+const BASE = self.registration.scope;
 
 messaging.onBackgroundMessage(payload => {
   const d = payload.data || {};
