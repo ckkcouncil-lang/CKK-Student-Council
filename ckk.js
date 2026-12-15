@@ -138,7 +138,7 @@ document.addEventListener("submit", e => {
 
 
 /* ---------------- แจ้งเตือนที่เข้าแถว (Web Push) ---------------- */
-const VAPID_KEY = "169671216741";
+const VAPID_KEY = "BKd_i7eX87wUXtOoQibbgRs5L_Edj2rajBDIPlhUtC6yAy3zlD6jBeZB5KbWLEbv4NtQajpCqA884IIYoWmBqFA1";
 
 async function enableAssemblyPush() {
   const perm = await Notification.requestPermission();
