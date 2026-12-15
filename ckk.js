@@ -156,15 +156,25 @@ async function enableAssemblyPush() {
     });
     if (!token) throw new Error("ไม่ได้รับ token");
 
-    stage = "สมัครรับแจ้งเตือนที่เซิร์ฟเวอร์ (subscribeAssembly)";
-    await httpsCallable(getFunctions(app, "asia-southeast1"), "subscribeAssembly")({ token });
+   stage = "สมัครรับแจ้งเตือนที่เซิร์ฟเวอร์ (subscribeAssembly)";
 
-    localStorage.setItem("cksc_push", "1");
-  } catch (e) {
-    e.stage = stage;
-    throw e;
-  }
+const functions = getFunctions(app, "asia-southeast1");
+const subscribe = httpsCallable(functions, "subscribeAssembly");
+
+try {
+  const result = await subscribe({ token });
+  console.log("[CKSC] subscribeAssembly success:", result.data);
+} catch (e) {
+  console.error("[CKSC] subscribeAssembly failed:", {
+    code: e.code,
+    message: e.message,
+    details: e.details,
+    fullError: e
+  });
+  throw e;
 }
+
+localStorage.setItem("cksc_push", "1");
 
 function initPushButton() {
   const btn = document.getElementById("pushEnable");
