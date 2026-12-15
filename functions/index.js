@@ -44,10 +44,21 @@ exports.subscribeAssembly = onCall({ region: REGION }, async (req) => {
   if (typeof token !== "string" || token.length < 50 || token.length > 4096) {
     throw new HttpsError("invalid-argument", "bad token");
   }
-  await admin.messaging().subscribeToTopic(token, "assembly");
-  return { ok: true };
+  try {
+    const res = await admin.messaging().subscribeToTopic(token, "assembly");
+    console.log("subscribe result:", JSON.stringify(res));
+    if (res.failureCount > 0) {
+      const err = res.errors && res.errors[0] && res.errors[0].error;
+      console.error("subscribe failed:", err && err.code, err && err.message);
+      throw new HttpsError("failed-precondition", (err && err.code) || "subscribe-failed");
+    }
+    return { ok: true };
+  } catch (e) {
+    if (e instanceof HttpsError) throw e;
+    console.error("subscribeToTopic error:", e.code, e.message);
+    throw new HttpsError("internal", (e.code || "") + " " + (e.message || ""));
+  }
 });
-
 /* ---------- แอดมินแก้ที่เข้าแถว -> Push + Telegram ---------- */
 exports.notifyAssembly = onDocumentUpdated(
   { document: "site/settings", secrets: [BOT_TOKEN, CHAT_ID], region: REGION },
