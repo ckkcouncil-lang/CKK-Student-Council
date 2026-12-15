@@ -137,7 +137,7 @@ document.addEventListener("submit", e => {
 
 
 /* ---------------- แจ้งเตือนที่เข้าแถว (Web Push) ---------------- */
-const VAPID_KEY = "BKd_i7eX87wUXtOoQibbgRs5L_Edj2rajBDIPlhUtC6yAy3zlD6jBeZB5KbWLEbv4NtQajpCqA884IIYoWmBqFA1";
+const VAPID_KEY = "BKd_i7eX87wUXtOoQibbgRs5L_Edj2rajBDIPlhUtC6yAy3zlD6jBeZB5KbWLEbv4NtQajpCqA884IIYoWmBqFA";
 
 async function enableAssemblyPush() {
   let stage = "ขอสิทธิ์แจ้งเตือน";
