@@ -2,8 +2,11 @@ importScripts("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js
 importScripts("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js");
 
 firebase.initializeApp({
-  apiKey: "...", authDomain: "...", projectId: "...",
-  messagingSenderId: "...", appId: "..."   // ค่าเดียวกับใน firebase-config.js
+  apiKey: "AIzaSyB7ZHNH_YKUK9mCMGlFWwtRdrwlTcIxzlQ",
+  authDomain: "chakkham-council.firebaseapp.com",
+  projectId: "chakkham-council",
+  messagingSenderId: "169671216741",
+  appId: 1:169671216741:web:44224f3fdbaf548f46808c"
 });
 
 const messaging = firebase.messaging();
