@@ -6,7 +6,7 @@ firebase.initializeApp({
   authDomain: "chakkham-council.firebaseapp.com",
   projectId: "chakkham-council",
   messagingSenderId: "169671216741",
-  appId:appId:"1:169671216741:web:44224f3fdbaf548f46808c"
+  appId: "1:169671216741:web:44224f3fdbaf548f46808c"
 });
 
 const messaging = firebase.messaging();
@@ -17,11 +17,22 @@ messaging.onBackgroundMessage(payload => {
     body: d.body || "",
     icon: "/polo.png",
     badge: "/polo.png",
+    tag: "assembly",
+    renotify: true,
+    vibrate: [200, 100, 200],
     data: { url: "/#home" }
   });
 });
 
-self.addEventListener("notificationclick", e => {
-  e.notification.close();
-  e.waitUntil(clients.openWindow(e.notification.data?.url || "/"));
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || "/";
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
+      for (const c of list) {
+        if ("focus" in c) { c.navigate(url); return c.focus(); }
+      }
+      return clients.openWindow(url);
+    })
+  );
 });
