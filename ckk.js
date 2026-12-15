@@ -8,7 +8,10 @@ import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, addDoc, getD
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { firebaseConfig } from "./firebase-config.js";
-
+import { getMessaging, getToken }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
+import { getFunctions, httpsCallable }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
@@ -128,3 +131,62 @@ document.addEventListener("submit", e => {
     date: new Date().toISOString(), status: "รายการใหม่"
   }).catch(err => console.warn("[CKSC] feedback error:", err));
 });
+
+
+
+
+
+
+/* ---------------- แจ้งเตือนที่เข้าแถว (Web Push) ---------------- */
+const VAPID_KEY = "169671216741";
+
+async function enableAssemblyPush() {
+  const perm = await Notification.requestPermission();
+  if (perm !== "granted") throw new Error("denied");
+
+  const reg = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+  const token = await getToken(getMessaging(app), {
+    vapidKey: VAPID_KEY,
+    serviceWorkerRegistration: reg
+  });
+  await httpsCallable(getFunctions(app, "asia-southeast1"), "subscribeAssembly")({ token });
+  localStorage.setItem("cksc_push", "1");
+}
+
+function initPushButton() {
+  const btn = document.getElementById("pushEnable");
+  if (!btn) return;
+  const label = t => { btn.textContent = t; };
+
+  const supported = "Notification" in window && "serviceWorker" in navigator && "PushManager" in window;
+  if (!supported) {
+    btn.disabled = true;
+    label("iPhone: กดแชร์ → เพิ่มไปยังหน้าจอโฮม แล้วเปิดจากไอคอนเพื่อรับแจ้งเตือน");
+    return;
+  }
+  if (Notification.permission === "granted" && localStorage.getItem("cksc_push")) {
+    btn.disabled = true;
+    label("เปิดรับแจ้งเตือนแล้ว ✓");
+    return;
+  }
+  if (Notification.permission === "denied") {
+    btn.disabled = true;
+    label("การแจ้งเตือนถูกปิดไว้ในเบราว์เซอร์");
+    return;
+  }
+
+  btn.addEventListener("click", async () => {
+    btn.disabled = true;
+    label("กำลังเปิด...");
+    try {
+      await enableAssemblyPush();
+      label("เปิดรับแจ้งเตือนแล้ว ✓");
+    } catch (e) {
+      console.warn("[CKSC] push error:", e);
+      btn.disabled = false;
+      label("🔔 รับแจ้งเตือนที่เข้าแถว");
+    }
+  });
+}
+
+initPushButton();
