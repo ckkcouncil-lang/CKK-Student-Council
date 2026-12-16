@@ -4565,3 +4565,42 @@ body {
     border-bottom: 1px solid rgba(9, 22, 41, 0.08);
   }
 }
+
+
+
+
+
+
+/* ---------- จุดวันหยุด (สีแดง) ---------- */
+.calendar-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.calendar-holiday-dot,
+.legend-dot.holiday {
+  background: #e03131;
+  border-radius: 50%;
+}
+
+.calendar-holiday-dot {
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 0 2px rgba(224, 49, 49, 0.15);
+}
+
+.legend-dot.holiday {
+  margin-left: 14px;
+}
+
+.activity-card.holiday-card {
+  border-left-color: #e03131;
+}
+.activity-card.holiday-card h4 {
+  color: #c92a2a;
+}
+
+
+   
