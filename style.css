@@ -3132,6 +3132,70 @@ body {
 
 
 
+
+
+
+.assembly-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 20px 24px;
+  background: #fff;
+  border: 1px solid rgba(198, 159, 59, .32);
+  border-left: 5px solid #c69f3b;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(9, 23, 42, .07);
+  font-family: 'Anuphan', 'Bai Jamjuree', sans-serif;
+  color: #162232;
+}
+.assembly-card[hidden] { display: none; }
+
+.assembly-icon {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  background: linear-gradient(135deg, #ebd082 0%, #c69f3b 100%);
+  border-radius: 14px;
+}
+.assembly-info small {
+  display: block;
+  font-size: .72rem;
+  letter-spacing: .12em;
+  color: #97741d;
+  font-weight: 700;
+}
+.assembly-info h3 {
+  margin: 2px 0 4px;
+  font-size: 1.25rem;
+  color: #09172a;
+}
+.assembly-info h3 span { color: #97741d; }
+.assembly-info p {
+  margin: 0;
+  color: #334155;
+  font-size: .95rem;
+}
+.assembly-info p:empty { display: none; }
+.assembly-updated {
+  display: block;
+  margin-top: 6px;
+  font-size: .78rem;
+  color: #94a3b8;
+}
+
+@media (max-width: 520px) {
+  .assembly-card { flex-direction: column; text-align: center; margin: 16px; }
+}
+
+
+
+
+
 .assembly-card {
   display: flex;
   align-items: center;
@@ -3218,11 +3282,21 @@ body {
 
 .about-logo {
   display: block;
-  width: 220px;
-  height: 220px;
+  width: 250px;
+  height: 250px;
   object-fit: contain;
   margin: 0 auto 16px;   /* โลโก้สภา */
 }
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -3467,6 +3541,22 @@ body {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .about-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -3538,6 +3628,28 @@ body {
 @media (max-width: 900px) {
   .about-grid { grid-template-columns: 1fr; }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -3812,6 +3924,29 @@ body {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   CKSC — style-polish.css  (วางหลัง style.css)
+   เฉพาะส่วน "ติดต่อเรา": พื้นหลังสีขาว
+   ========================================================================== */
+
 .contact-section {
   background: #fff;
   color: #172438;
@@ -3841,3 +3976,520 @@ body {
 .contact-cards a p { color: #3c4b61; }
 
 .contact-social { color: #768191; border-top-color: rgba(9, 22, 41, 0.12); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   CKSC — cksc-pro.css  (วางต่อท้าย style.css ไฟล์สุดท้าย)
+   เฉพาะลูกเล่นที่ผูกกับ cksc-pro.js — ไม่ทับดีไซน์เดิม
+   ========================================================================== */
+
+/* ---------- 1) Header ซ่อน/โชว์ตามการเลื่อน ---------- */
+.site-header {
+  transition: transform .45s var(--ease), background .3s, box-shadow .3s;
+  will-change: transform;
+}
+.site-header.is-hidden { transform: translateY(-100%); }
+.site-header.is-scrolled { box-shadow: 0 10px 34px rgba(5, 13, 26, .28); }
+
+/* ---------- 2) Spotlight: แสงทองตามเมาส์บนการ์ด ---------- */
+.fx-spot { position: relative; isolation: isolate; }
+.fx-spot::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  border-radius: inherit; pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%),
+              rgba(214, 180, 106, .22), transparent 65%);
+  opacity: 0; transition: opacity .35s;
+}
+.fx-spot:hover::before { opacity: 1; }
+
+/* ---------- 3) 3D Tilt ---------- */
+.fx-tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .25s var(--ease);
+  transform-style: preserve-3d;
+}
+.fx-tilt.is-tilting { transition: transform .06s linear; }
+
+/* ---------- 4) Ripple บนปุ่ม ---------- */
+.button, .nav-cta, .news-more, .pf-more { position: relative; overflow: hidden; }
+.fx-ripple {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: rgba(255, 255, 255, .55);
+  transform: scale(0); opacity: .9;
+  animation: fxRipple .65s ease-out forwards;
+}
+@keyframes fxRipple { to { transform: scale(1); opacity: 0; } }
+
+/* ---------- 5) Magnetic ---------- */
+.fx-magnet { transition: transform .3s var(--ease); will-change: transform; }
+
+/* ---------- 6) Split text (หัวข้อทีละตัวอักษร) ---------- */
+.fx-char {
+  display: inline-block;
+  opacity: 0; transform: translateY(.6em) rotate(3deg);
+  transition: opacity .6s var(--ease), transform .7s var(--ease);
+  transition-delay: calc(var(--i) * 28ms);
+}
+.fx-split.is-in .fx-char { opacity: 1; transform: none; }
+
+/* ---------- 7) Stagger reveal ---------- */
+.fx-stagger > * {
+  opacity: 0; transform: translateY(26px) scale(.98);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.fx-stagger.is-in > * { opacity: 1; transform: none; }
+
+/* ---------- 8) Hero parallax ---------- */
+.hero-slider, .hero-background { will-change: transform; }
+.hero-content { will-change: transform, opacity; }
+
+/* ---------- 9) Counter ---------- */
+[data-count] { font-variant-numeric: tabular-nums; }
+
+/* ---------- 10) Lightbox ---------- */
+.fx-lightbox {
+  position: fixed; inset: 0; z-index: 500;
+  display: grid; place-items: center; padding: 24px;
+  background: rgba(5, 13, 26, .92);
+  backdrop-filter: blur(8px);
+  opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+}
+.fx-lightbox.open { opacity: 1; visibility: visible; }
+.fx-lightbox img {
+  max-width: min(1200px, 94vw); max-height: 86vh;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  transform: scale(.94); transition: transform .45s var(--ease);
+}
+.fx-lightbox.open img { transform: scale(1); }
+.fx-lb-btn {
+  position: absolute; width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid rgba(214, 180, 106, .6);
+  color: var(--gold); font-size: 22px; line-height: 1;
+  background: rgba(9, 22, 41, .7);
+  transition: background .2s, color .2s;
+}
+.fx-lb-btn:hover { background: var(--gold); color: var(--navy); }
+.fx-lb-close { top: 20px; right: 20px; }
+.fx-lb-prev { left: 20px; top: 50%; }
+.fx-lb-next { right: 20px; top: 50%; }
+.fx-lb-count {
+  position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+  color: rgba(255, 255, 255, .7); font: 700 11px var(--font-latin); letter-spacing: 2px;
+}
+.gallery-media img, .cg-item img, .news-cover img { cursor: zoom-in; }
+
+/* ---------- 11) Scroll-to-top แบบวงแหวนความคืบหน้า ---------- */
+.back-top { --p: 0; }
+.back-top::before {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  background: conic-gradient(var(--gold) calc(var(--p) * 1%), transparent 0);
+  -webkit-mask: radial-gradient(circle, transparent 21px, #000 22px);
+          mask: radial-gradient(circle, transparent 21px, #000 22px);
+}
+.back-top { position: fixed; }
+
+/* ---------- 12) Nav active ขีดทอง ---------- */
+.nav-link.active { color: var(--gold); }
+
+/* ---------- 13) โฟกัสคีย์บอร์ดและเมาส์แบบสัมผัส ---------- */
+@media (hover: none) {
+  .fx-spot::before { display: none; }
+  .fx-tilt { transform: none !important; }
+}
+
+@media (max-width: 760px) {
+  .fx-lb-prev, .fx-lb-next { top: auto; bottom: 18px; }
+  .fx-lb-prev { left: 24px; } .fx-lb-next { right: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-char, .fx-stagger > * { opacity: 1; transform: none; transition: none; }
+  .fx-tilt, .fx-magnet { transform: none !important; }
+  .fx-ripple { display: none; }
+  .site-header { transition: none; }
+}
+
+/* ==========================================================================
+   CKSC — MASTER QUALITY LAYER
+   เพิ่มมาตรฐานการใช้งาน / Accessibility / Responsive / Form / Performance
+   วางท้ายไฟล์เพื่อเสริมระบบเดิม โดยไม่เปลี่ยนชื่อ class ที่ HTML และ JS ใช้อยู่
+   ========================================================================== */
+
+/* ---------- 1. Global layout safeguards ---------- */
+html {
+  min-width: 320px;
+  scroll-padding-top: calc(var(--header-h, 82px) + 18px);
+}
+
+body {
+  min-width: 320px;
+  overflow-wrap: break-word;
+}
+
+:where(main, section, article, aside, header, footer, nav) {
+  min-width: 0;
+}
+
+:where(p, li, a, button, label, small, span) {
+  overflow-wrap: anywhere;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  text-wrap: pretty;
+}
+
+:where(p) {
+  text-wrap: pretty;
+}
+
+:where(img, video, iframe, svg, canvas) {
+  max-width: 100%;
+}
+
+:where(button, input, textarea, select) {
+  font: inherit;
+}
+
+:where(button, [role="button"], a) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- 2. Consistent focus and keyboard accessibility ---------- */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--gold, #d6b46a);
+  outline-offset: 3px;
+}
+
+:where(button, input, textarea, select):disabled,
+:where([aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: .58;
+}
+
+:where(a, button, input, textarea, select) {
+  touch-action: manipulation;
+}
+
+/* ---------- 3. Better form states ---------- */
+:where(input, textarea, select) {
+  max-width: 100%;
+}
+
+:where(input, textarea, select):focus-visible {
+  border-color: var(--gold, #d6b46a);
+}
+
+:where(input, textarea, select):user-invalid {
+  border-color: #c2413b;
+  box-shadow: 0 0 0 3px rgba(194, 65, 59, .12);
+}
+
+:where(input, textarea, select):user-valid {
+  border-color: var(--success, #2f7a52);
+}
+
+:where(textarea) {
+  min-height: 110px;
+  line-height: 1.7;
+}
+
+:where(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--navy, #091629);
+}
+
+/* ---------- 4. Safer media and content ---------- */
+:where(img) {
+  color: transparent;
+}
+
+:where(iframe) {
+  border: 0;
+}
+
+:where(table) {
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+:where(pre, code) {
+  overflow-wrap: anywhere;
+}
+
+:where(pre) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* ---------- 5. Reusable utility classes ---------- */
+.container {
+  width: min(var(--page, 1180px), calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-muted {
+  color: var(--muted, #768191);
+}
+
+.surface {
+  background: var(--white, #fff);
+  border: 1px solid var(--line, rgba(9, 22, 41, .12));
+  border-radius: var(--radius-lg, 24px);
+  box-shadow: var(--shadow-sm);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 12px;
+  left: 12px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--gold, #d6b46a);
+  color: var(--navy, #091629);
+  font-weight: 700;
+  transform: translateY(-160%);
+  transition: transform .2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ---------- 6. Better interaction states ---------- */
+:where(.button, .nav-cta, .menu-toggle, .back-top, .contact-cards a) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+:where(.button, .nav-cta, .menu-toggle):active {
+  filter: brightness(.96);
+}
+
+:where(a:not([class])) {
+  text-decoration-thickness: .08em;
+  text-underline-offset: .18em;
+}
+
+/* ---------- 7. Responsive refinements ---------- */
+@media (max-width: 760px) {
+  .site-header {
+    padding-inline: max(16px, 5%);
+  }
+
+  .hero {
+    min-height: min(620px, 78svh);
+  }
+
+  .section {
+    width: min(90%, 680px);
+  }
+
+  .section-heading h2 {
+    font-size: clamp(30px, 8vw, 38px);
+    overflow-wrap: normal;
+  }
+
+  .feedback-manifesto,
+  .feedback-form {
+    padding: clamp(18px, 5vw, 26px);
+  }
+
+  .contact-cards {
+    gap: 12px;
+  }
+
+  .back-top {
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .toast {
+    width: max-content;
+    max-width: calc(100% - 32px);
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-copy b {
+    font-size: 11px;
+  }
+
+  .brand-copy small {
+    font-size: 9.5px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1.4px;
+  }
+
+  .hero-caption {
+    left: 6%;
+    right: 6%;
+    flex-wrap: wrap;
+  }
+
+  .activity-copy {
+    padding: 22px 18px;
+  }
+
+  .activity-item {
+    grid-template-columns: 32px 42px minmax(0, 1fr) 14px;
+    gap: 9px;
+  }
+
+  .activity-thumb {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* ---------- 8. Motion preferences and touch devices ---------- */
+@media (hover: none) and (pointer: coarse) {
+  .news-card:hover,
+  .wall-card:hover,
+  .contact-cards a:hover,
+  .button:hover {
+    transform: none;
+  }
+
+  .fx-spot::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .fx-char,
+  .fx-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .site-header {
+    will-change: auto;
+  }
+}
+
+/* ---------- 9. High contrast and print ---------- */
+@media (prefers-contrast: more) {
+  :root {
+    --line: rgba(9, 22, 41, .28);
+    --line-strong: rgba(9, 22, 41, .48);
+    --muted: #536174;
+  }
+
+  :where(a, button, input, textarea, select) {
+    outline-offset: 4px;
+  }
+}
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+
+  .hero {
+    min-height: auto;
+    height: auto;
+    break-inside: avoid;
+  }
+
+  .section,
+  .news-card,
+  .gallery-card,
+  .activity-feature {
+    break-inside: avoid;
+  }
+}
+
+
+
+
+
+/* ---------- Hero วิดีโอวนซ้ำ ---------- */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: var(--navy);
+}
+.hero-slider-controls { display: none; }
+
+@media (prefers-reduced-motion: reduce), (update: slow) {
+  .hero-video { display: none; }
+  .hero-slider {
+    background: var(--navy) url("ckk69.jpeg") center / cover no-repeat;
+  }
+}
+/* ==========================================================================
+   END — CKSC MASTER QUALITY LAYER
+   ========================================================================== */
+
