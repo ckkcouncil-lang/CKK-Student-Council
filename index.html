@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#091629">
   <meta name="description" content="เว็บไซต์สภานักเรียนโรงเรียนจักรคำคณาทร">
-  <title>CKK | Chakkham Student Council</title>
-
+  <title>CKSC | Chakkham Student Council</title>
+<link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- ฟอนต์ต้องโหลดที่หน้าหลักเท่านั้น (หลังบ้านใช้ฟอนต์ชุดเดียวกันนี้ผ่าน Shadow DOM) -->
@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="style-additions.css">
   <link rel="stylesheet" href="photobooth.css">
-<link rel="apple-touch-icon" href="logodyc.png">
+
 </head>
 
 <body>
@@ -28,7 +28,7 @@
     <a class="brand" href="#home">
       <img src="polo.png" alt="CKSC Logo" class="brand-logo">
       <span class="brand-copy">
-        <b id="siteBrandName">CHAKKHAM STUDENT COUNCIL</b>
+        <b id="siteBrandName">STUDENT COUNCIL</b>
         <small id="siteSchoolName">โรงเรียนจักรคำคณาทร</small>
       </span>
     </a>
@@ -44,6 +44,7 @@
       <a class="nav-link" href="#portfolio">พี่สภาปั้นพอร์ต</a>
       <a class="nav-link" href="#activities">กิจกรรม</a>
       <a class="nav-link" href="#feedback">ความคิดเห็น</a>
+      <button type="button" class="nav-link" id="enablePushBtn">รับแจ้งเตือน</button>
       <button type="button" class="nav-link" data-photo-open>สภาโฟโต้</button>
       <button type="button" class="nav-link" data-roster-open>ทำเนียบสภา</button>
         <button type="button" class="nav-login" data-admin-open><i class=""></i> เข้าสู่ระบบ</button>
@@ -65,6 +66,7 @@
       <source src="sapa.mp4" type="video/mp4">
     </video>
   </div>
+
 
       <div class="hero-overlay"></div>
 
@@ -330,6 +332,8 @@
         <div class="calendar-legend">
           <span class="legend-dot"></span>
           <span>วันที่มีกิจกรรม</span>
+          <span class="legend-dot holiday"></span>
+          <span>วันหยุด</span>
         </div>
 
         <div class="calendar-detail" id="calendarDetail">
