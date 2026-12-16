@@ -834,8 +834,8 @@ function main() {
  const feedbackForm = document.getElementById("feedbackForm");
 
 // กันกดรัว ๆ ต่อเครื่อง (ตัวกันจริงอยู่ที่ Firestore ด้านล่าง)
-const DEVICE_MAX_PER_DAY = 3;
-const DEVICE_COOLDOWN_MS = 60 * 1000;
+const DEVICE_MAX_PER_DAY = 1;
+const DEVICE_COOLDOWN_MS =  24 * 60 * 60 * 1000;
 
 function readDeviceLog() {
   const today = new Date().toISOString().slice(0, 10);
@@ -1033,7 +1033,20 @@ function initCalendar() {
     return DEFAULT_CALENDAR_EVENTS;
   }
 
-  const calendarEvents = loadCalendarEvents();
+   const calendarEvents = loadCalendarEvents();
+
+  // ---------- วันหยุด (ตั้งค่าที่หลังบ้าน แสดงเป็นจุดสีแดง) ----------
+  function loadHolidays() {
+    try {
+      const s = JSON.parse(localStorage.getItem("cksc_settings_v1"));
+      if (s?.holidays && typeof s.holidays === "object") return s.holidays;
+    } catch {}
+    return window.CKSC_DATA?.settings?.holidays || {};
+  }
+
+  function getHoliday(key) {
+    return loadHolidays()[key] || "";
+  }
 
   const calendarDays = document.getElementById("calendarDays");
   const calendarMonth = document.getElementById("calendarMonth");
@@ -1097,11 +1110,26 @@ function initCalendar() {
       number.textContent = day;
       button.appendChild(number);
 
-      const event = calendarEvents[key];
-      if (event && Array.isArray(event.activities) && event.activities.length) {
-        const dot = document.createElement("span");
-        dot.className = "calendar-event-dot";
-        button.appendChild(dot);
+           const event = calendarEvents[key];
+      const hasEvent = event && Array.isArray(event.activities) && event.activities.length;
+      const holiday = getHoliday(key);
+
+      if (hasEvent || holiday) {
+        const dots = document.createElement("span");
+        dots.className = "calendar-dots";
+
+        if (hasEvent) {
+          const dot = document.createElement("span");
+          dot.className = "calendar-event-dot";
+          dots.appendChild(dot);
+        }
+        if (holiday) {
+          const red = document.createElement("span");
+          red.className = "calendar-holiday-dot";
+          dots.appendChild(red);
+          button.title = holiday;
+        }
+        button.appendChild(dots);
       }
 
       button.addEventListener("click", () => {
@@ -1114,6 +1142,7 @@ function initCalendar() {
     }
   }
 
+
   function renderSelectedDate() {
     if (!selectedDate || !selectedActivities) return;
 
@@ -1122,6 +1151,18 @@ function initCalendar() {
 
     const event = calendarEvents[activeDate];
     selectedActivities.innerHTML = "";
+
+    const holiday = getHoliday(activeDate);
+    if (holiday) {
+      const hCard = document.createElement("div");
+      hCard.className = "activity-card holiday-card";
+      const hTitle = document.createElement("h4");
+      hTitle.textContent = holiday;
+      const hText = document.createElement("p");
+      hText.textContent = "วันหยุด";
+      hCard.append(hTitle, hText);
+      selectedActivities.appendChild(hCard);
+    }
 
     if (!event || !Array.isArray(event.activities)) return;
 
@@ -1184,5 +1225,45 @@ function initCalendar() {
   renderCalendar();
   renderSelectedDate();
 }
+
+
+
+
+const { defineSecret } = require("firebase-functions/params");
+
+const BOT_TOKEN = defineSecret("8732327586:AAFWiZKxUn98Kn6uNH2ud8Bzo9UvJfbiMnQ");
+const CHAT_ID = defineSecret("-1005930708514");
+
+exports.notifyFeedback = onDocumentCreated(
+  {
+    document: "feedback/{id}",
+    secrets: [BOT_TOKEN, CHAT_ID],
+    region: "asia-southeast1" // ต้องตรงกับตำแหน่งของ Firestore (ดูในหน้า Firestore Console)
+  },
+  async (event) => {
+    const data = event.data && event.data.data();
+    if (!data) return;
+
+    const text =
+      "📩 ความคิดเห็นใหม่ถึงสภานักเรียน\n" +
+      "หัวข้อ: " + String(data.type || "-").slice(0, 60) + "\n\n" +
+      String(data.message || "").slice(0, 500);
+
+    const res = await fetch(
+      "https://api.telegram.org/bot" + BOT_TOKEN.value() + "/sendMessage",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: CHAT_ID.value(), text })
+      }
+    );
+
+    if (!res.ok) {
+      console.error("Telegram error", res.status, await res.text());
+    }
+  }
+);
+
+
 
 
