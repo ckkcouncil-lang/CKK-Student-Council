@@ -4493,3 +4493,75 @@ body {
    END — CKSC MASTER QUALITY LAYER
    ========================================================================== */
 
+
+
+/* ==========================================================================
+   CKSC — แถบเมนูสีขาว
+   ========================================================================== */
+
+.site-header {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--navy);
+  border-bottom: 1px solid rgba(9, 22, 41, 0.1);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 10px 30px rgba(9, 22, 41, 0.12);
+}
+
+/* โลโก้และชื่อโรงเรียน */
+.brand-copy b {
+  color: var(--navy);
+}
+.brand-copy small {
+  color: var(--text-soft);
+}
+
+/* ลิงก์เมนู */
+.nav-link {
+  color: var(--text-soft);
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--gold-ink);
+}
+.nav-link::after {
+  background: var(--gold-dark);
+}
+
+/* ปุ่มเข้าสู่ระบบ (เดิมเป็นสีทองบนพื้นเข้ม) */
+.nav-login {
+  border-color: rgba(139, 107, 51, 0.55);
+  color: var(--gold-ink);
+}
+.nav-login:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--gold);
+}
+
+/* ปุ่มเมนูมือถือ (แฮมเบอร์เกอร์) */
+.menu-toggle {
+  border-color: rgba(9, 22, 41, 0.25);
+}
+.menu-toggle:hover {
+  border-color: var(--gold-dark);
+  background: rgba(9, 22, 41, 0.05);
+}
+.menu-toggle i {
+  background: var(--navy);
+}
+
+/* เมนูแบบเลื่อนลงบนมือถือ */
+@media (max-width: 760px) {
+  .nav-links {
+    background: #ffffff;
+    border-top: 1px solid rgba(9, 22, 41, 0.1);
+    box-shadow: 0 20px 40px rgba(9, 22, 41, 0.14);
+  }
+  .nav-link {
+    border-bottom: 1px solid rgba(9, 22, 41, 0.08);
+  }
+}
