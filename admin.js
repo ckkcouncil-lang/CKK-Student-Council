@@ -273,7 +273,7 @@
         </div>
 
 
-        <!-- CALENDAR -->
+               <!-- CALENDAR -->
         <div id="calendarPage" class="hidden">
           <div class="calendar-admin-grid">
             <section class="panel">
@@ -307,6 +307,23 @@
               <div class="panel-body"><div class="cal-events-list" id="calEventsList"></div></div>
             </section>
           </div>
+
+          <!-- HOLIDAYS (อยู่นอก grid) -->
+          <section class="panel" style="margin-top:20px">
+            <div class="panel-heading"><div><small>HOLIDAYS</small><h3>วันหยุด (แสดงเป็นจุดสีแดงในปฏิทิน)</h3></div></div>
+            <div class="panel-body">
+              <form class="cal-form" id="holForm">
+                <label for="holDate">วันที่</label>
+                <input type="date" id="holDate" required>
+                <label for="holName">ชื่อวันหยุด</label>
+                <input type="text" id="holName" placeholder="เช่น วันมาฆบูชา" required>
+                <div style="margin-top:12px">
+                  <button type="submit" class="admin-primary">＋ เพิ่มวันหยุด</button>
+                </div>
+              </form>
+              <div class="cal-events-list" id="holList" style="margin-top:18px"></div>
+            </div>
+          </section>
         </div>
 
                 <!-- ASSEMBLY -->
@@ -605,7 +622,7 @@
       $("managementPage").classList.toggle("hidden", ["overview", "calendar", "assembly"].includes(page));
       $("sidebar").classList.remove("open");
 
-        if (page === "calendar") renderCalList();
+        if (page === "calendar") { renderCalList(); renderHolList(); }
       else if (page === "assembly") loadAssembly();
       else if (page !== "overview") renderTable();
       host.scrollTop = 0;
@@ -744,6 +761,51 @@
 
     $("calCancelEdit").addEventListener("click", resetCalForm);
     $("calFilterMonth").addEventListener("change", renderCalList);
+    
+    
+    // ---------- วันหยุด ----------
+    function renderHolList() {
+      const box = $("holList");
+      const hol = settings.holidays || {};
+      const dates = Object.keys(hol).sort();
+      box.innerHTML = dates.length
+        ? dates.map(d => {
+            const [y, m, day] = d.split("-").map(Number);
+            return `<div class="cal-act-row">
+              <div class="cal-act-info">
+                <h4>🔴 ${day} ${thaiMonthsCal[m - 1]} ${y + 543}</h4>
+                <p>${esc(hol[d])}</p>
+              </div>
+              <div class="cal-act-btns">
+                <button type="button" class="del" data-hol-del="${esc(d)}">ลบ</button>
+              </div>
+            </div>`;
+          }).join("")
+        : '<p style="text-align:center;color:#64748b;padding:16px;">ยังไม่มีวันหยุด</p>';
+    }
+
+    $("holForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const date = $("holDate").value;
+      const name = $("holName").value.trim();
+      if (!date || !name) return;
+      settings.holidays = { ...(settings.holidays || {}), [date]: name };
+      if (save()) {
+        $("holForm").reset();
+        renderHolList();
+        toast("เพิ่มวันหยุดแล้ว (อย่าลืมกดเผยแพร่)");
+      }
+    });
+
+    $("holList").addEventListener("click", e => {
+      const btn = e.target.closest("[data-hol-del]");
+      if (!btn || !confirm("ลบวันหยุดนี้หรือไม่?")) return;
+      const next = { ...(settings.holidays || {}) };
+      delete next[btn.dataset.holDel];
+      settings.holidays = next;
+      if (save()) { renderHolList(); toast("ลบวันหยุดแล้ว (อย่าลืมกดเผยแพร่)"); }
+    });
+
 
         // ---------- การเข้าแถว ----------
     function loadAssembly() {
