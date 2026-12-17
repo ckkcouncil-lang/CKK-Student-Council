@@ -251,5 +251,9 @@
   const hint = e => { if (e.target.closest("[data-roster-open]")) warm(); };
   document.addEventListener("pointerover", hint, { passive: true });
   document.addEventListener("touchstart", hint, { passive: true });
-  ("requestIdleCallback" in window ? requestIdleCallback : setTimeout)(warm, 3000);
+if ("requestIdleCallback" in window) {
+  requestIdleCallback(warm, { timeout: 3000 });
+} else {
+  setTimeout(warm, 3000);
+}
 })();
