@@ -1,9 +1,3 @@
-(function () {
-  "use strict";
-
-  /* ===== แก้ข้อมูลตรงนี้ ===== */
-  const LOGO = "logodyc.png"; // โลโก้บนม่าน (เปลี่ยนเป็น polo.png ได้ถ้าต้องการ)
-
   const DEFAULT_COUNCIL = {
     year: "ปีการศึกษา 2569",
     groups: [
@@ -19,18 +13,11 @@
       {
         title: "ประธานสี",
         members: [
-          { name: "น้ำเเหนือ ศรีนาคำ", role: "ประธานคณะสีชมพู", photo: "DSC_6060.JPG" },
+          { name: "ชื่อ-นามสกุล", role: "ประธานคณะสีชมพู", photo: "DSC_6060.JPG" },
           { name: "ชื่อ-นามสกุล", role: "ประธานคณะสีฟ้า", photo: "DSC_6133.JPG" },
           { name: "ชื่อ-นามสกุล", role: "ประธานคณะสีแดง", photo: "DSC_6075.JPG" },
           { name: "ชื่อ-นามสกุล", role: "ประธานคณะสีเขียว", photo: "DSC_6076.JPG" },
           { name: "ชื่อ-นามสกุล", role: "ประธานคณะม่วง", photo: "DSC_6545.JPG" }
-        ]
-      },
-      {
-        title: "ฝ่าย",
-        members: [
-          { name: "ชื่อ-นามสกุล", role: "หัวหน้าฝ่าย", photo: "" },
-          { name: "ชื่อ-นามสกุล", role: "กรรมการ", photo: "" }
         ]
       }
     ]
