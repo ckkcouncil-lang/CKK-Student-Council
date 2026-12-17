@@ -11,19 +11,19 @@
   "lang": "th",
   "icons": [
     {
-      "src": "logodyc-192.png",
+      "src": "dyc69logoicon",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "logodyc-512.png",
+      "src": "dyc69logoicon",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "logodyc-maskable.png",
+      "src": "dyc69logoicon",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
